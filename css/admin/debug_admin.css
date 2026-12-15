@@ -1,0 +1,3969 @@
+/* ====================================================
+   🔥 PREMIUM GLASSMORPHISM SIDEBAR (50% Transparent)
+   ==================================================== */
+
+/* 1. Sidebar Container - 50% Transparent Glass */
+.admin-sidebar {
+  background: rgba(2, 6, 23, 0.5) !important; /* 50% Transparent */
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-right: 1px solid rgba(0, 243, 255, 0.15) !important;
+  padding: 30px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 2. Navigation List */
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px !important; /* Buttons ke beech thoda space */
+}
+
+/* 3. Nav Item (Modern Premium Button) */
+.admin-nav .nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important; /* Icon aur text ka gap */
+  
+  /* Size */
+  height: 52px !important; 
+  padding: 0 20px !important; 
+  border-radius: 14px !important; /* Smooth Round */
+  
+  /* Text */
+  font-family: var(--font-main, 'Inter', sans-serif) !important;
+  font-size: 0.95rem !important; /* Readable size */
+  font-weight: 500 !important;
+  color: #cbd5e1 !important; /* Light gray text */
+  text-decoration: none !important;
+  
+  /* Glass Button Base */
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+/* 4. Nav Icons */
+.admin-nav .nav-item i {
+  font-size: 1.1rem !important;
+  width: 28px !important;
+  text-align: center !important;
+  color: #8a96b8 !important;
+  transition: all 0.3s ease !important;
+}
+
+/* 5. Hover Effect (Premium Lift & Glow) */
+.admin-nav .nav-item:hover:not(.active) {
+  background: rgba(0, 243, 255, 0.08) !important;
+  border-color: rgba(0, 243, 255, 0.2) !important;
+  color: #fff !important;
+  transform: translateX(5px) !important; /* Right shift */
+  box-shadow: 0 4px 15px rgba(0, 243, 255, 0.1) !important;
+}
+
+.admin-nav .nav-item:hover:not(.active) i {
+  color: #00f3ff !important;
+  transform: scale(1.1) !important;
+}
+
+/* 6. Active State (Jo abhi khula hai - Neon Glow) */
+.admin-nav .nav-item.active {
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), rgba(188, 19, 254, 0.1)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.5) !important;
+  color: #00f3ff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15) !important;
+  font-weight: 700 !important;
+}
+
+.admin-nav .nav-item.active i {
+  color: #00f3ff !important;
+  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.6));
+}
+
+/* 7. "View Portfolio" Button (Bottom) */
+.admin-nav .user-panel-btn {
+  margin-top: auto !important; /* Hamesha bottom me */
+  background: rgba(0, 243, 255, 0.05) !important;
+  border: 1px solid rgba(0, 243, 255, 0.3) !important;
+  color: #00f3ff !important;
+  justify-content: center !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  letter-spacing: 1px !important;
+  font-size: 0.85rem !important;
+}
+
+.admin-nav .user-panel-btn i {
+  color: #00f3ff !important;
+}
+
+.admin-nav .user-panel-btn:hover {
+  background: #00f3ff !important;
+  color: #020617 !important;
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.4) !important;
+}
+
+.admin-nav .user-panel-btn:hover i {
+  color: #020617 !important;
+}
+
+/* 8. Sidebar Scrollbar fix (Agar list lambi ho jaye) */
+.admin-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+.admin-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(0, 243, 255, 0.3);
+  border-radius: 10px;
+}
+
+/* ====================================================
+   🔥 MOBILE NAVBAR / SIDEBAR FINAL WORKING FIX
+   ==================================================== */
+
+@media (max-width: 768px) {
+  /* 1. Hamburger Button (Clickable) */
+  .mobile-menu-toggle {
+    display: grid !important;
+    z-index: 999999 !important; /* Sabse upar */
+    position: relative !important;
+  }
+
+  /* 2. Sidebar Default State (Jab band ho) */
+  .admin-sidebar {
+    position: fixed !important;
+    top: 65px !important;
+    left: 50% !important;
+    transform: translateX(-50%) translateY(-20px) !important;
+    opacity: 0 !important;
+    visibility: hidden !important; 
+    
+    /* 50% Transparent Glass Effect */
+    background: rgba(2, 6, 23, 0.5) !important; 
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0, 243, 255, 0.3) !important;
+    border-radius: 20px !important;
+    
+    width: 92% !important;
+    max-width: 380px !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    z-index: 99999 !important;
+    padding: 20px !important;
+    overflow-y: auto !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+  }
+
+  /* 3. JAB MENU OPEN HO (Aapki JS `.open` class add karti hai) */
+  .admin-sidebar.open {
+    transform: translateX(-50%) translateY(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important; 
+  }
+
+  /* 4. Sidebar ke andar ka layout */
+  .admin-sidebar .admin-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* 5. Nav Items */
+  .admin-nav .nav-item {
+    justify-content: center !important;
+    padding: 12px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    margin: 0 !important;
+  }
+
+  /* 6. Mobile User Slot (Logout Area) */
+  .admin-nav .admin-user {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 10px !important;
+    padding: 15px !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+}
+
+/* ====================================================
+   🔥 NAVIGATION ICONS PERFECT FIX (PC + Mobile)
+   ==================================================== */
+
+/* 1. Common Nav Item Styling (Dono ke liye) */
+.admin-nav .nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important; /* Icon aur text ke beech ka gap */
+  padding: 12px 18px !important;
+}
+
+/* 2. 🔥 Main Icon Fix (Jisse icon cut ya chhota ho raha tha) 🔥 */
+.admin-nav .nav-item i {
+  width: 38px !important;          /* Box ki width fix */
+  height: 38px !important;         /* Box ki height fix */
+  min-width: 38px !important;      /* Box ko shrink hone se rokega */
+  flex-shrink: 0 !important;       /* Icon ko dabne se rokega */
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  font-size: 18px !important;      /* Icon thoda bada dikhega */
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #8a96b8 !important;       /* Normal state ka color */
+  
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+/* 3. Hover State (PC par mouse le jaane par) */
+.admin-nav .nav-item:hover i {
+  color: #00f3ff !important;
+  background: rgba(0, 243, 255, 0.1) !important;
+  transform: scale(1.05) !important;
+}
+
+/* 4. Active State (Jo button select hai) */
+.admin-nav .nav-item.active i {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.3) !important;
+}
+
+/* ====================================================
+   🔥 MOBILE ONLY TWEAKS
+   ==================================================== */
+@media (max-width: 768px) {
+  
+  /* Mobile me text ko center karne ke bajaye left align rakhenge 
+     taaki icon aur text ek line me premium dikhein */
+  .admin-nav .nav-item {
+    justify-content: flex-start !important; 
+    padding: 12px 16px !important;
+  }
+
+  /* "View Portfolio" Button ka icon fix */
+  .admin-nav .user-panel-btn {
+    justify-content: center !important;
+    gap: 10px !important;
+  }
+  
+  .admin-nav .user-panel-btn i {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    font-size: 15px !important;
+    background: transparent !important; 
+    color: #00f3ff !important;
+  }
+}
+
+
+
+
+
+
+/* ====================================================
+   🔥 ADMIN DASHBOARD LAYOUT - ULTIMATE PREMIUM UPDATE
+   ==================================================== */
+
+/* 1. Sidebar Scroll & Fix */
+.admin-sidebar {
+  background: rgba(2, 6, 23, 0.5) !important;
+  backdrop-filter: blur(20px) !important;
+  border-right: 1px solid rgba(0, 243, 255, 0.15) !important;
+  padding: 30px 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: calc(100vh - 80px) !important; /* Header ke hisaab se height */
+  overflow-y: auto !important;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px !important; /* Compact spacing */
+}
+
+.admin-nav .nav-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  height: 46px !important; /* Perfect compact height */
+  padding: 0 18px !important;
+  border-radius: 12px !important;
+  font-family: var(--font-main, 'Inter', sans-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: #cbd5e1 !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: all 0.3s ease !important;
+}
+
+.admin-nav .nav-item i {
+  font-size: 1rem !important;
+  color: #8a96b8 !important;
+  width: 20px !important;
+  text-align: center !important;
+}
+
+.admin-nav .nav-item:hover:not(.active) {
+  background: rgba(0, 243, 255, 0.08) !important;
+  border-color: rgba(0, 243, 255, 0.2) !important;
+  color: #fff !important;
+  transform: translateX(4px) !important;
+}
+
+.admin-nav .nav-item:hover:not(.active) i {
+  color: #00f3ff !important;
+}
+
+.admin-nav .nav-item.active {
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.15), transparent) !important;
+  border-color: rgba(0, 243, 255, 0.4) !important;
+  color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) !important;
+}
+
+.admin-nav .nav-item.active i {
+  color: #00f3ff !important;
+  filter: drop-shadow(0 0 5px rgba(0, 243, 255, 0.5));
+}
+
+/* Fix for "VIEW PORTFOLIO" button */
+.admin-nav .user-panel-btn {
+  margin-top: auto !important; 
+  background: rgba(0, 243, 255, 0.05) !important;
+  border: 1px solid rgba(0, 243, 255, 0.3) !important;
+  color: #00f3ff !important;
+  justify-content: center !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  letter-spacing: 1px !important;
+  font-size: 0.8rem !important;
+  white-space: nowrap !important; /* Text ek line me rakhega */
+}
+
+.admin-nav .user-panel-btn:hover {
+  background: #00f3ff !important;
+  color: #020617 !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.3) !important;
+}
+.admin-nav .user-panel-btn:hover i {
+  color: #020617 !important;
+}
+
+/* 2. Main Content Layout */
+.admin-main {
+  padding: 30px 40px !important;
+  background: transparent !important;
+}
+
+/* 3. Dashboard Hero Banner (Top Header) */
+.edu-hero {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.6)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.2) !important;
+  border-radius: 20px !important;
+  padding: 24px 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  backdrop-filter: blur(15px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  margin-bottom: 30px !important;
+}
+
+.edu-hero-text {
+  display: flex !important;
+  align-items: center !important;
+  gap: 20px !important;
+}
+
+.edu-hero-icon {
+  width: 60px !important;
+  height: 60px !important;
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border-radius: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.8rem !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.3) !important;
+}
+
+.edu-hero h2 {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 1.6rem !important;
+  color: #fff !important;
+  margin: 0 0 5px 0 !important;
+  letter-spacing: 1px !important;
+}
+
+.edu-hero p {
+  color: #94a3b8 !important;
+  font-size: 0.9rem !important;
+  margin: 0 !important;
+}
+
+/* 4. Metrics Grid (The 4 Cards) */
+.metrics-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 25px !important;
+}
+
+.metric-card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(2, 6, 23, 0.9)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 20px !important;
+  padding: 30px 25px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.4s ease !important;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-8px) !important;
+  border-color: rgba(0, 243, 255, 0.4) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.1) !important;
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+}
+
+/* Metric Icons */
+.metric-icon {
+  width: 55px !important;
+  height: 55px !important;
+  border-radius: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.5rem !important;
+  margin-bottom: 20px !important;
+  color: #fff !important;
+}
+
+.metric-icon--cyan { background: linear-gradient(135deg, #00f3ff, #00a2ff) !important; box-shadow: 0 8px 20px rgba(0, 243, 255, 0.3) !important; }
+.metric-icon--green { background: linear-gradient(135deg, #3afc8f, #00b87c) !important; box-shadow: 0 8px 20px rgba(58, 252, 143, 0.3) !important; }
+.metric-icon--purple { background: linear-gradient(135deg, #bc13fe, #7b13fe) !important; box-shadow: 0 8px 20px rgba(188, 19, 254, 0.3) !important; }
+.metric-icon--pink { background: linear-gradient(135deg, #ff007a, #ff0040) !important; box-shadow: 0 8px 20px rgba(255, 0, 122, 0.3) !important; }
+
+/* Metric Values & Labels */
+.metric-value {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 2.8rem !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  line-height: 1 !important;
+  margin-bottom: 8px !important;
+  background: linear-gradient(135deg, #fff, #94a3b8) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.metric-label {
+  font-size: 0.8rem !important;
+  color: #8a96b8 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  font-weight: 600 !important;
+}
+
+/* Status Badge (LIVE) */
+.sec-live-badge {
+  background: rgba(58, 252, 143, 0.1) !important;
+  border: 1px solid rgba(58, 252, 143, 0.3) !important;
+  color: #3afc8f !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+
+
+
+/* ====================================================
+   🔥 STATS SECTION - PREMIUM FORM & BUTTON UPDATE
+   ==================================================== */
+
+/* 1. Form Grid & Cards Layout */
+#stats .form-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+  gap: 25px !important;
+  margin-top: 30px !important;
+}
+
+#stats .form-group {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.7), rgba(2, 6, 23, 0.8)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 20px !important;
+  padding: 25px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 15px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+  transition: all 0.3s ease !important;
+}
+
+#stats .form-group:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.05) !important;
+}
+
+/* 2. Labels */
+#stats .form-group label {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.85rem !important;
+  color: #00f3ff !important;
+  letter-spacing: 1px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-transform: uppercase !important;
+}
+
+#stats .form-group label i {
+  color: #bc13fe !important; /* Icons ko purple color */
+}
+
+/* 3. Input Fields (Glassmorphism) */
+#stats .form-group input[type="number"] {
+  width: 100% !important;
+  height: 52px !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 0 20px !important;
+  color: #fff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+#stats .form-group input[type="number"]:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+#stats .form-group input[type="number"]:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  border-style: dashed !important;
+}
+
+/* 4. Hint Text */
+#stats .hint-text {
+  font-size: 0.8rem !important;
+  color: #64748b !important;
+  line-height: 1.4 !important;
+  margin-top: -5px !important;
+}
+
+/* 5. 🔥 UPDATE BUTTON PREMIUM DESIGN 🔥 */
+#stats .update-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  
+  width: 100% !important;
+  height: 52px !important;
+  margin-top: auto !important; /* Button ko bottom me push karega */
+  
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  border-radius: 50px !important; /* Rounded Capsule */
+  
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+  
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 8px 25px rgba(0, 243, 255, 0.25) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Hover Effect */
+#stats .update-btn:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 12px 35px rgba(0, 243, 255, 0.4), 0 0 20px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+/* Click Effect */
+#stats .update-btn:active {
+  transform: translateY(2px) scale(0.98) !important;
+  box-shadow: 0 5px 15px rgba(0, 243, 255, 0.2) !important;
+}
+
+#stats .update-btn i {
+  font-size: 1.1rem !important;
+}
+
+
+
+
+
+/* ====================================================
+   🔥 STATS ICONS FIX (Clear & Premium)
+   ==================================================== */
+
+/* 1. Label ke andar ke icons ko fix karo */
+#stats .form-group label i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  /* Icon ka size aur box */
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  margin-right: 10px !important;
+  
+  /* Icon ka color (Dark) taaki background par chamke */
+  color: #020617 !important; 
+  font-size: 1rem !important;
+  text-shadow: none !important;
+  
+  /* Default Background */
+  background: #fff !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 2. Har icon ka apna alag color aur background */
+/* Project Icon (Cyan) */
+#stats .form-group label i.fa-rocket {
+  background: linear-gradient(135deg, #00f3ff, #00a2ff) !important;
+  color: #fff !important;
+}
+
+/* Years Exp Icon (Purple) */
+#stats .form-group label i.fa-calendar-alt {
+  background: linear-gradient(135deg, #bc13fe, #7b13fe) !important;
+  color: #fff !important;
+}
+
+/* Success Rate Icon (Pink) */
+#stats .form-group label i.fa-bullseye {
+  background: linear-gradient(135deg, #ff007a, #ff0040) !important;
+  color: #fff !important;
+}
+
+/* 3. Label Text ko align karo icon ke saath */
+#stats .form-group label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 0.8rem !important; /* Text thoda chhota kiya taaki fit aaye */
+  white-space: nowrap !important; /* Text break nahi hoga */
+}
+
+
+
+
+
+/* ====================================================
+   🔥 ABOUT SECTION - PREMIUM LAYOUT & DESIGN UPDATE
+   ==================================================== */
+
+/* 1. Layout Grid */
+#about .about-premium {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)) !important;
+  gap: 30px !important;
+  margin-top: 30px !important;
+}
+
+/* 2. Cards (Left & Right Panel) */
+#about .about-left,
+#about .about-right {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.7), rgba(2, 6, 23, 0.8)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 30px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+#about .about-left:hover,
+#about .about-right:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.08) !important;
+}
+
+/* 3. Badge (Full-Stack Web Developer) */
+#about .about-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  align-self: flex-start !important;
+  background: rgba(0, 243, 255, 0.08) !important;
+  border: 1px solid rgba(0, 243, 255, 0.3) !important;
+  color: #00f3ff !important;
+  padding: 8px 16px !important;
+  border-radius: 50px !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1) !important;
+}
+
+#about .about-badge i {
+  color: #bc13fe !important;
+  font-size: 1rem !important;
+}
+
+/* 4. Textarea (Bio) */
+#about .about-textarea {
+  width: 100% !important;
+  min-height: 180px !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  color: #e5ecff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  line-height: 1.7 !important;
+  resize: vertical !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+#about .about-textarea:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 5. Sub Heading (Core Tech Stack) */
+#about .sub-heading {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 1.1rem !important;
+  color: #fff !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+#about .sub-heading::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background: #00f3ff;
+  border-radius: 4px;
+  box-shadow: 0 0 10px #00f3ff;
+}
+
+/* 6. Tech Stack Input Box */
+#about .chip-input-wrapper input {
+  width: 100% !important;
+  height: 52px !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 0 20px !important;
+  color: #00f3ff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+}
+
+#about .chip-input-wrapper input:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 7. 🔥 PREMIUM BUTTONS (Save About & Save Tech Stack) */
+#about .update-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  
+  width: 100% !important;
+  height: 52px !important;
+  margin-top: auto !important; /* Hamesha bottom me push karega */
+  
+  /* Gradient Background */
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  border-radius: 50px !important; /* Pill Shape */
+  
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+}
+
+#about .update-btn:hover {
+  transform: translateY(-4px) scale(1.02) !important;
+  box-shadow: 0 12px 30px rgba(0, 243, 255, 0.4), 0 0 20px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+#about .update-btn:active {
+  transform: translateY(2px) scale(0.98) !important;
+}
+
+#about .update-btn i {
+  font-size: 1rem !important;
+}
+
+/* 8. Tech Preview Tags (Niche dikhne wale chips) */
+#about .tech-preview {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 15px !important;
+}
+
+#about .tech-preview span,
+#about .tech-preview .chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(188, 19, 254, 0.1) !important;
+  border: 1px solid rgba(188, 19, 254, 0.3) !important;
+  color: #e5ecff !important;
+  padding: 8px 16px !important;
+  border-radius: 50px !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+#about .tech-preview span:hover {
+  background: rgba(188, 19, 254, 0.2) !important;
+  border-color: #bc13fe !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 15px rgba(188, 19, 254, 0.3) !important;
+}
+
+/* ====================================================
+   🔥 EDUCATION & CERTIFICATIONS - BUTTON & LAYOUT FIX
+   ==================================================== */
+
+/* 1. Layout & Panels (Halka sa spacious aur clean) */
+#education .edu-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+  gap: 30px !important;
+  margin-top: 30px !important;
+}
+
+#education .edu-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.9)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 25px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* 2. Panel Headers */
+#education .edu-panel-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding-bottom: 15px !important;
+  margin-bottom: 20px !important;
+}
+
+/* 3. Inner Items (Education / Certification Box) */
+#education .edu-item {
+  background: rgba(0, 0, 0, 0.3) !important; /* Dark glass for inner box */
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+#education .edu-item:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 5px 20px rgba(0, 243, 255, 0.05) !important;
+}
+
+/* 4. Input Fields (Dark Theme) */
+#education .edu-field input,
+#education .edu-field select {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 12px 15px !important;
+  font-size: 0.9rem !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+#education .edu-field input:focus,
+#education .edu-field select:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  outline: none !important;
+}
+
+/* 5. Labels */
+#education .edu-field label {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.75rem !important;
+  color: #8a96b8 !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+
+/* 6. 🔥 ADD BUTTONS PREMIUM UPDATE 🔥 */
+#education .btn-add {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  
+  width: 100% !important;
+  height: 50px !important;
+  margin-top: auto !important; /* Push to bottom */
+  
+  /* Naya Gradient (Cyan to Purple) */
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1)) !important;
+  border: 1px dashed rgba(0, 243, 255, 0.4) !important;
+  border-radius: 12px !important;
+  
+  color: #00f3ff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+#education .btn-add:hover {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(188, 19, 254, 0.2)) !important;
+  border-color: #00f3ff !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Top Header Buttons (Save Education / Save Certifications) */
+#education .edu-save-btn {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-weight: 700 !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+#education .edu-save-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+/* ====================================================
+   🔥 CONNECT SECTION - PREMIUM LAYOUT & DESIGN UPDATE
+   ==================================================== */
+
+/* 1. Main Panel Styling */
+#connect .edu-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.9)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 30px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+#connect .edu-panel:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.05) !important;
+}
+
+/* 2. Panel Header */
+#connect .edu-panel-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding-bottom: 20px !important;
+  margin-bottom: 25px !important;
+}
+
+/* 3. Layout Grid for Inputs (Horizontal alignment) */
+#connect .edu-field-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 20px !important;
+}
+
+/* 4. Input Fields (Dark Glassmorphism) */
+#connect .edu-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#connect .edu-field label {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.75rem !important;
+  color: #00f3ff !important; /* Label color changed to Cyan */
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  opacity: 0.8 !important;
+}
+
+#connect .edu-field input {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #e5ecff !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+  width: 100% !important;
+}
+
+#connect .edu-field input:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+#connect .edu-field input::placeholder {
+  color: #64748b !important;
+}
+
+/* 5. 🔥 SAVE CONTACT BUTTON PREMIUM 🔥 */
+#connect .edu-save-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  
+  padding: 12px 30px !important;
+  height: 48px !important;
+  
+  /* Gradient Background */
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  border-radius: 50px !important; /* Pill Shape */
+  
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+}
+
+#connect .edu-save-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+#connect .edu-save-btn:active {
+  transform: translateY(1px) scale(0.98) !important;
+}
+
+#connect .edu-save-btn i {
+  font-size: 1.1rem !important;
+}
+
+/* ====================================================
+   🔥 SERVICES MANAGEMENT - PREMIUM LAYOUT & DESIGN
+   ==================================================== */
+
+/* 1. Top Header Button (Add New Service) */
+#services .edu-save-btn.edu-save-btn--add {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important; /* Cyan-Purple Gradient */
+  border: none !important;
+  border-radius: 50px !important;
+  color: #020617 !important; /* Dark text */
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-weight: 700 !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#services .edu-save-btn.edu-save-btn--add:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+/* 2. Cards Grid Layout */
+#servicesList {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+  gap: 25px !important;
+  margin-top: 30px !important;
+}
+
+/* 3. Card Styling */
+#servicesList .service-card,
+#servicesList .card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.95)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 20px !important;
+  padding: 25px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+#servicesList .service-card:hover,
+#servicesList .card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(0, 243, 255, 0.4) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.1) !important;
+}
+
+/* Card Top Glow Line */
+#servicesList .service-card::before,
+#servicesList .card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, #00f3ff, #bc13fe, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#servicesList .service-card:hover::before {
+  opacity: 1;
+}
+
+/* 4. Card Content (Icons, Title, Text) */
+#servicesList .card h3,
+#servicesList .service-title {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  color: #fff !important;
+  font-size: 1.2rem !important;
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#servicesList .card p,
+#servicesList .service-desc {
+  color: #94a3b8 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 25px !important;
+  flex-grow: 1 !important; /* Pushes buttons to bottom */
+}
+
+/* "Service" Tag Style */
+#servicesList .badge,
+#servicesList .tag {
+  display: inline-block !important;
+  background: rgba(0, 243, 255, 0.1) !important;
+  border: 1px solid rgba(0, 243, 255, 0.3) !important;
+  color: #00f3ff !important;
+  padding: 4px 12px !important;
+  border-radius: 50px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 15px !important;
+  width: fit-content !important;
+}
+
+/* 5. 🔥 EDIT & DELETE BUTTONS FIX 🔥 */
+#servicesList .card-actions,
+#servicesList .action-buttons {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important; /* Tag left, Buttons right */
+  margin-top: auto !important;
+  padding-top: 15px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Common Button Style */
+#servicesList .btn-edit,
+#servicesList .btn-delete,
+#servicesList .card button {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 12px !important; /* Smooth Square */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-size: 1rem !important;
+}
+
+/* Edit Button (Cyan/Blue) */
+#servicesList .btn-edit {
+  background: rgba(0, 243, 255, 0.1) !important;
+  color: #00f3ff !important;
+  border: 1px solid rgba(0, 243, 255, 0.2) !important;
+}
+#servicesList .btn-edit:hover {
+  background: #00f3ff !important;
+  color: #020617 !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Delete Button (Red/Pink) */
+#servicesList .btn-delete {
+  background: rgba(255, 0, 122, 0.1) !important;
+  color: #ff007a !important;
+  border: 1px solid rgba(255, 0, 122, 0.2) !important;
+}
+#servicesList .btn-delete:hover {
+  background: #ff007a !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 0, 122, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+/* ====================================================
+   🔥 SERVICE/PROJECT FORM - PREMIUM LAYOUT UPDATE
+   ==================================================== */
+
+/* 1. Form Container (Card Look) */
+#services .crud-form, 
+#projects .crud-form {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.95)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 35px !important;
+  margin-top: 20px !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(15px) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Top glowing edge for form */
+#services .crud-form::before,
+#projects .crud-form::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, #00f3ff, #bc13fe, transparent);
+  opacity: 0.8;
+}
+
+/* 2. Form Grid & Fields */
+#services .form-grid, 
+#projects .form-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 25px !important;
+  margin-bottom: 30px !important;
+}
+
+#services .form-group, 
+#projects .form-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+#services .form-group.full,
+#projects .form-group.full {
+  grid-column: 1 / -1 !important;
+}
+
+/* 3. Labels */
+#services .form-group label,
+#projects .form-group label {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.85rem !important;
+  color: #00f3ff !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+/* 4. Inputs & Textareas */
+#services .form-group input,
+#services .form-group textarea,
+#projects .form-group input,
+#projects .form-group textarea {
+  width: 100% !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  color: #fff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+  line-height: 1.6 !important;
+}
+
+#services .form-group input:focus,
+#services .form-group textarea:focus,
+#projects .form-group input:focus,
+#projects .form-group textarea:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 5. 🔥 FORM ACTION BUTTONS (Save & Cancel) 🔥 */
+#services .form-actions,
+#projects .form-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  margin-top: 10px !important;
+}
+
+/* Common Button Base */
+#services .save-btn,
+#services .cancel-btn,
+#projects .save-btn,
+#projects .cancel-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  height: 50px !important;
+  padding: 0 30px !important;
+  border-radius: 50px !important; /* Pill shape */
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  text-decoration: none !important;
+  border: none !important;
+}
+
+/* Save Button (Cyan-Purple Gradient) */
+#services .save-btn,
+#projects .save-btn {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  color: #020617 !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+}
+
+#services .save-btn:hover,
+#projects .save-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+/* Cancel Button (Glass Dark) */
+#services .cancel-btn,
+#projects .cancel-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #94a3b8 !important;
+}
+
+#services .cancel-btn:hover,
+#projects .cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* Icons in Buttons */
+#services .save-btn i,
+#projects .save-btn i {
+  font-size: 1.1rem !important;
+}
+
+/* ====================================================
+   🔥 PROJECTS MANAGEMENT - PREMIUM LAYOUT & DESIGN
+   ==================================================== */
+
+/* 1. Cards Grid Layout */
+#projectsList {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+  gap: 25px !important;
+  margin-top: 30px !important;
+}
+
+/* 2. Card Container */
+#projectsList .project-card,
+#projectsList .card {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.95)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 20px !important;
+  padding: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+#projectsList .project-card:hover {
+  transform: translateY(-5px) !important;
+  border-color: rgba(0, 243, 255, 0.4) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.1) !important;
+}
+
+/* 3. Top Area (Image + Title) */
+#projectsList .card-top,
+#projectsList .project-header {
+  display: flex !important;
+  gap: 15px !important;
+  align-items: flex-start !important;
+  margin-bottom: 15px !important;
+}
+
+/* Image Fix (Badi aur rounded) */
+#projectsList img,
+#projectsList .project-img {
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 12px !important;
+  object-fit: cover !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Title Area */
+#projectsList .card-title,
+#projectsList h3 {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  color: #fff !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.3 !important;
+}
+
+/* 🔥 "NA" Text Hide karne ki trick 🔥 */
+#projectsList span:not(.tag):not(.badge),
+#projectsList .na-text {
+  display: none !important; /* Firebase se aane wala 'NA' hide ho jayega */
+}
+
+/* 4. Tags Styling */
+#projectsList .project-tags,
+#projectsList .tags-wrapper {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-bottom: 20px !important;
+}
+
+#projectsList .tag,
+#projectsList .badge {
+  background: rgba(188, 19, 254, 0.1) !important;
+  border: 1px solid rgba(188, 19, 254, 0.3) !important;
+  color: #bc13fe !important;
+  padding: 4px 12px !important;
+  border-radius: 50px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* 5. Bottom Section (Live Demo + Buttons) */
+#projectsList .card-actions,
+#projectsList .project-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  padding-top: 15px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Live Demo Link */
+#projectsList a.live-link,
+#projectsList .project-link {
+  color: #00f3ff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.8rem !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.3s ease !important;
+}
+#projectsList a.live-link:hover {
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5) !important;
+}
+
+/* 6. 🔥 EDIT & DELETE BUTTONS FIX 🔥 */
+#projectsList .action-btns,
+#projectsList .buttons-wrapper {
+  display: flex !important;
+  gap: 10px !important;
+}
+
+#projectsList .btn-edit,
+#projectsList .btn-delete {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-size: 0.9rem !important;
+}
+
+/* Edit Button */
+#projectsList .btn-edit {
+  background: rgba(0, 243, 255, 0.1) !important;
+  color: #00f3ff !important;
+  border: 1px solid rgba(0, 243, 255, 0.2) !important;
+}
+#projectsList .btn-edit:hover {
+  background: #00f3ff !important;
+  color: #020617 !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Delete Button */
+#projectsList .btn-delete {
+  background: rgba(255, 0, 122, 0.1) !important;
+  color: #ff007a !important;
+  border: 1px solid rgba(255, 0, 122, 0.2) !important;
+}
+#projectsList .btn-delete:hover {
+  background: #ff007a !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 0, 122, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 7. Add New Project Button */
+#projects .edu-save-btn--cert {
+  background: linear-gradient(135deg, #bc13fe, #00f3ff) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-weight: 700 !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 8px 20px rgba(188, 19, 254, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+#projects .edu-save-btn--cert:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(188, 19, 254, 0.4), 0 0 15px rgba(0, 243, 255, 0.3) !important;
+  color: #fff !important;
+}
+
+/* ====================================================
+   🔥 MAINTENANCE SECTION - FULL PREMIUM REDESIGN
+   ==================================================== */
+
+/* 1. Cards / Panels Layout */
+#maintenance .edu-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.95)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 30px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  transition: all 0.3s ease !important;
+}
+
+#maintenance .edu-panel:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.05) !important;
+}
+
+/* 2. Panel Headers (Titles) */
+#maintenance .edu-panel-title h3 {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  color: #fff !important;
+  font-size: 1.2rem !important;
+  letter-spacing: 1px !important;
+}
+
+#maintenance .edu-panel-icon {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  box-shadow: 0 5px 15px rgba(0, 243, 255, 0.2) !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+}
+
+/* 3. Status Toggle Switch (Premium Neon) */
+.maint-status-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  padding: 20px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  margin-top: 15px !important;
+}
+
+.maint-status-row h4 {
+  color: #e5ecff !important;
+  font-size: 1.1rem !important;
+  margin-bottom: 5px !important;
+}
+
+.maint-status-sub {
+  color: #64748b !important;
+  font-size: 0.85rem !important;
+}
+
+/* Toggle Button */
+.maint-switch {
+  position: relative !important;
+  display: inline-block !important;
+  width: 64px !important;
+  height: 34px !important;
+}
+
+.maint-switch input { opacity: 0 !important; width: 0 !important; height: 0 !important; }
+
+.maint-slider {
+  position: absolute !important;
+  cursor: pointer !important;
+  top: 0; left: 0; right: 0; bottom: 0 !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  transition: .4s !important;
+  border-radius: 34px !important;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5) !important;
+}
+
+.maint-slider:before {
+  position: absolute !important;
+  content: "" !important;
+  height: 26px !important;
+  width: 26px !important;
+  left: 4px !important;
+  bottom: 3px !important;
+  background-color: #94a3b8 !important;
+  transition: .4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  border-radius: 50% !important;
+}
+
+input:checked + .maint-slider {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.4) !important;
+}
+
+input:checked + .maint-slider:before {
+  transform: translateX(30px) !important;
+  background-color: #020617 !important;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 4. Display Mode Buttons (Fullscreen, Banner, Popup) */
+.maint-modes {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 15px !important;
+  margin-top: 15px !important;
+}
+
+.maint-mode {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 16px !important;
+  padding: 20px 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  color: #94a3b8 !important;
+}
+
+.maint-mode i {
+  font-size: 1.5rem !important;
+  margin-bottom: 5px !important;
+  transition: all 0.3s ease !important;
+}
+
+.maint-mode-name {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  color: #e5ecff !important;
+}
+
+.maint-mode-desc {
+  font-size: 0.75rem !important;
+  color: #64748b !important;
+}
+
+/* Hover & Active State */
+.maint-mode:hover {
+  background: rgba(0, 243, 255, 0.05) !important;
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  transform: translateY(-3px) !important;
+}
+
+.maint-mode.active {
+  background: linear-gradient(145deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1)) !important;
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.15) !important;
+}
+
+.maint-mode.active i {
+  color: #00f3ff !important;
+  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.6)) !important;
+}
+
+/* 5. Message Form (Title & Message Inputs) */
+.maint-msg-form .edu-field input,
+.maint-msg-form .edu-field textarea {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.95rem !important;
+  transition: all 0.3s ease !important;
+  outline: none !important;
+  width: 100% !important;
+  margin-bottom: 15px !important;
+}
+
+.maint-msg-form .edu-field input:focus,
+.maint-msg-form .edu-field textarea:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 6. Save Button & View Link */
+.maint-msg-form .form-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  margin-top: 20px !important;
+}
+
+.maint-msg-form .save-btn {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border-radius: 50px !important;
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-weight: 700 !important;
+  padding: 12px 28px !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+}
+
+.maint-msg-form .save-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+.maint-msg-form .maint-view-link {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #94a3b8 !important;
+  padding: 12px 28px !important;
+  border-radius: 50px !important;
+  text-decoration: none !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  transition: all 0.3s ease !important;
+}
+
+.maint-msg-form .maint-view-link:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ====================================================
+   🔥 PROJECT CARD - LIVE DEMO BUTTON PREMIUM REDESIGN
+   ==================================================== */
+
+/* 1. Live Demo Button Styling */
+#projectsList a.live-link,
+#projectsList .project-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  
+  padding: 8px 18px !important;
+  
+  /* Neon Cyan Gradient Background */
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(0, 243, 255, 0.05)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.4) !important;
+  border-radius: 50px !important; /* Pill Shape */
+  
+  /* Text Styling */
+  color: #00f3ff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  
+  /* Glow & Transition */
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 4px 15px rgba(0, 243, 255, 0.1) !important;
+}
+
+/* Hover Effect */
+#projectsList a.live-link:hover,
+#projectsList .project-link:hover {
+  background: linear-gradient(135deg, #00f3ff, #00a2ff) !important;
+  color: #020617 !important;
+  border-color: transparent !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 25px rgba(0, 243, 255, 0.4) !important;
+}
+
+/* Icon inside button */
+#projectsList a.live-link i,
+#projectsList .project-link i {
+  font-size: 0.9rem !important;
+  transition: transform 0.3s ease !important;
+}
+
+/* Icon pop on hover */
+#projectsList a.live-link:hover i {
+  transform: translate(2px, -2px) scale(1.1) !important;
+}
+
+/* 2. "NA" Text Fix */
+/* Card ke andar jo bhi NA text aa raha hai usko hide karega */
+#projectsList .project-title span,
+#projectsList .project-card p:empty,
+#projectsList .project-card span:not(.tag) {
+  display: none !important;
+}
+
+/* 3. Buttons (Edit/Delete) ko align karna */
+#projectsList .card-actions,
+#projectsList .project-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-top: auto !important;
+  padding-top: 20px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* ====================================================
+   🔥 ACTIVE MENU ICON VISIBILITY FIX
+   ==================================================== */
+
+/* Jab koi menu item active ho (Selected ho) */
+.admin-nav .nav-item.active i {
+  /* Icon ka background dark (almost black) kar do taaki gradient se alag dikhe */
+  background: #020617 !important; 
+  
+  /* Icon ka color white (ya cyan) kar do jisse wo dark background par chamke */
+  color: #00f3ff !important; 
+  
+  /* Icon ki clarity ke liye shadow aur border */
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.3) !important;
+  border: 1px solid rgba(0, 243, 255, 0.5) !important;
+  
+  /* Text ya icon ko halka sa scale up karo */
+  transform: scale(1.05) !important;
+}
+
+/* Ensure karein ki active item ka main text bhi clear dikhe */
+.admin-nav .nav-item.active {
+  color: #ffffff !important; /* Text ko white kar diya */
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5) !important;
+}
+
+/* ====================================================
+   🔥 MOBILE LOGOUT BOX - PREMIUM GLASS REDESIGN
+   ==================================================== */
+
+@media (max-width: 768px) {
+  /* 1. Mobile User Slot (Parent Container) */
+  .mobile-user-slot {
+    margin-top: 20px !important;
+    padding-top: 20px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background: transparent !important;
+  }
+
+  /* 2. The Box containing Email & Logout */
+  .mobile-user-slot .admin-user {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 15px !important;
+    
+    /* 50% Transparent Glass Effect */
+    background: rgba(2, 6, 23, 0.5) !important; 
+    backdrop-filter: blur(15px) !important;
+    -webkit-backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(0, 243, 255, 0.15) !important; /* Subtle Cyan Border */
+    
+    /* Rounded Premium Look */
+    border-radius: 20px !important;
+    padding: 20px 15px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* 3. Email Text Styling */
+  .mobile-user-slot .admin-user span {
+    font-family: var(--font-main, 'Inter', sans-serif) !important;
+    font-size: 0.85rem !important;
+    color: #94a3b8 !important;
+    letter-spacing: 0.5px !important;
+    word-break: break-all !important;
+    text-align: center !important;
+  }
+
+  /* 4. Logout Button Styling (Premium Red) */
+  .mobile-user-slot .logout-btn {
+    width: 100% !important;
+    padding: 12px !important;
+    
+    /* Gradient Red */
+    background: linear-gradient(135deg, #ff007a, #dc2626) !important;
+    border: none !important;
+    border-radius: 50px !important; /* Pill shape */
+    
+    color: #fff !important;
+    font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    
+    /* Flex alignment for icon + text */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    
+    /* Glow & Transition */
+    box-shadow: 0 8px 20px rgba(255, 0, 122, 0.25) !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+  }
+
+  /* Hover Effect for Logout */
+  .mobile-user-slot .logout-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 25px rgba(255, 0, 122, 0.4) !important;
+    background: linear-gradient(135deg, #ff007a, #ff0000) !important;
+  }
+
+  /* Icon inside button */
+  .mobile-user-slot .logout-btn i {
+    font-size: 1rem !important;
+  }
+}
+/* ====================================================
+   🔥 VIEW PORTFOLIO BUTTON - ULTIMATE FORCE FIX
+   ==================================================== */
+
+@media (max-width: 768px) {
+  
+  /* 1. Parent Container ko flex banao */
+  .admin-sidebar .admin-nav {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* 2. View Portfolio Link (Button) */
+  .admin-sidebar .admin-nav a.user-panel-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    
+    /* Size & Shape */
+    width: 100% !important;
+    min-height: 52px !important;
+    height: 52px !important;
+    margin-top: 15px !important;
+    padding: 0 15px !important;
+    border-radius: 14px !important;
+    
+    /* Center Alignment */
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    
+    /* Background & Border */
+    background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1)) !important;
+    border: 1px solid rgba(0, 243, 255, 0.4) !important;
+    
+    /* Text */
+    color: #00f3ff !important;
+    text-decoration: none !important;
+    font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    text-transform: uppercase !important;
+    white-space: nowrap !important;
+  }
+
+  /* 3. Icon (Jo overlap kar raha tha) */
+  .admin-sidebar .admin-nav a.user-panel-btn i {
+    display: inline-block !important;
+    position: static !important;
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    
+    /* Reset background (jo pehle circle bana raha tha) */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+    
+    /* Icon Size & Color */
+    font-size: 1.2rem !important;
+    color: #00f3ff !important;
+  }
+
+  /* 4. Text (Jo aksar overlay ho jata hai) */
+  .admin-sidebar .admin-nav a.user-panel-btn span {
+    display: inline-block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+  }
+
+  /* 5. Hover State */
+  .admin-sidebar .admin-nav a.user-panel-btn:hover {
+    background: #00f3ff !important;
+    color: #020617 !important;
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4) !important;
+  }
+  
+  .admin-sidebar .admin-nav a.user-panel-btn:hover i {
+    color: #020617 !important;
+  }
+}
+/* ====================================================
+   🔥 MOBILE SIDEBAR - FINAL SPACING ADJUSTMENT
+   ==================================================== */
+
+@media (max-width: 768px) {
+  /* 1. Logout Box ka bottom margin kam karo */
+  .mobile-user-slot {
+    margin-top: 10px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* 2. View Portfolio Button ka top margin kam karo */
+  .admin-sidebar .admin-nav a.user-panel-btn {
+    margin-top: 5px !important; 
+    min-height: 48px !important;
+    height: 48px !important;
+  }
+
+  /* 3. Box ke andar ka gap thoda kam karo */
+  .mobile-user-slot .admin-user {
+    padding: 15px !important;
+    gap: 10px !important;
+  }
+}
+/* ====================================================
+   🔥 VIEW PORTFOLIO BUTTON - PC ONLY CENTER FIX
+   ==================================================== */
+
+@media (min-width: 769px) {
+  /* Button Container */
+  .admin-sidebar .admin-nav a.user-panel-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important; /* Icon aur text ko center kar dega */
+    
+    width: 100% !important; /* Pura width lega */
+    padding: 10px 15px !important; /* Padding adjust ki */
+    margin: 15px 0 0 0 !important; /* Margin reset */
+    gap: 8px !important; /* Icon aur text ke beech gap */
+  }
+
+  /* Button ke andar ka Icon */
+  .admin-sidebar .admin-nav a.user-panel-btn i {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 1.1rem !important; /* Icon ka size */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Button ke andar ka Text */
+  .admin-sidebar .admin-nav a.user-panel-btn span {
+    font-size: 0.85rem !important; /* Text size thoda chhota kiya taaki fit ho jaye */
+    letter-spacing: 1px !important; /* Letter spacing kam ki */
+    white-space: nowrap !important; /* Text ko ek line me rakhega */
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+
+/* ====================================================
+   🔥 ADMIN HEADER - FLOATING ROUNDED CAPSULE
+   ==================================================== */
+
+@media (min-width: 769px) {
+  /* 1. Main Header Background ko transparent karo */
+  .admin-header {
+    background: transparent !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    top: 15px !important; /* Top se gap */
+  }
+
+  /* 2. Header ke andar ek floating capsule banao */
+  .admin-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1400px;
+    height: 100%;
+    background: rgba(10, 14, 26, 0.75) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0, 243, 255, 0.25) !important;
+    border-radius: 50px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    z-index: -1; /* Text ke peeche rahega */
+  }
+
+  /* 3. Body aur Sidebar ko niche adjust karo */
+  body.admin-body {
+    padding-top: 90px !important; /* Header ke liye space */
+  }
+
+  /* Sidebar ki height aur position fix karo */
+  .admin-sidebar {
+    top: 90px !important; 
+    height: calc(100vh - 100px) !important;
+    border-radius: 20px !important;
+    left: 15px !important; /* Left side se gap */
+  }
+
+  /* Main content ka margin adjust karo */
+  .admin-main {
+    margin-left: 285px !important; /* Sidebar ki nayi width ke hisaab se */
+    padding: 20px 30px !important;
+  }
+}
+
+/* Mobile ke liye thoda gap */
+@media (max-width: 768px) {
+  .admin-header {
+    top: 10px !important;
+    width: 95% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(0, 243, 255, 0.2) !important;
+  }
+  
+  body.admin-body {
+    padding-top: 80px !important;
+  }
+  
+  .admin-sidebar {
+    top: 80px !important;
+    border-radius: 20px !important;
+  }
+}
+/* ====================================================
+   🔥 MOBILE EDUCATION HEADER - FINAL NO-CUT FIX
+   ==================================================== */
+
+@media screen and (max-width: 768px) {
+  
+  /* 1. Header Container (Hero Box) */
+  #education .edu-hero {
+    display: flex !important;
+    flex-direction: column !important; /* Ek ke niche ek */
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px 15px !important;
+    gap: 20px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Icon aur Text Center */
+  #education .edu-hero-text {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  #education .edu-hero-icon {
+    margin: 0 auto !important; /* Icon ko center karega */
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.5rem !important;
+  }
+
+  #education .edu-hero-text h2 {
+    font-size: 1.2rem !important;
+    margin: 0 !important;
+  }
+
+  #education .edu-hero-text p {
+    font-size: 0.8rem !important;
+    margin: 0 !important;
+    line-height: 1.4 !important;
+  }
+
+  /* 3. Buttons Container */
+  #education .admin-actions {
+    display: flex !important;
+    flex-direction: column !important; /* Buttons ek ke niche ek */
+    width: 100% !important;
+    gap: 12px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 4. Buttons Full Width */
+  #education .edu-save-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 12px 10px !important;
+    font-size: 0.85rem !important;
+    box-sizing: border-box !important; /* Width overflow na kare */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* 5. Niche ka Card (Education / Certification Box) */
+  #education .edu-grid {
+    grid-template-columns: 1fr !important; /* Ek column me stack */
+    gap: 20px !important;
+  }
+
+  #education .edu-panel {
+    padding: 15px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 6. Inner Inputs */
+  #education .edu-field-grid {
+    grid-template-columns: 1fr !important; /* Inputs bhi ek ke niche ek */
+  }
+}
+/* ====================================================
+   🔥 ADMIN HEADER - FLOATING ROUNDED CAPSULE (FIXED)
+   ==================================================== */
+
+@media (min-width: 769px) {
+  .admin-header {
+    position: fixed !important;
+    top: 15px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100% - 30px) !important;
+    max-width: 1400px !important;
+    padding: 10px 24px !important;
+    background: rgba(10, 14, 26, 0.78) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border: 1px solid rgba(0, 243, 255, 0.25) !important;
+    border-radius: 50px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+
+  .admin-header::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .admin-header .header-left,
+  .admin-header .admin-user {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Body aur Sidebar ko niche adjust karo */
+  body.admin-body {
+    padding-top: 90px !important;
+  }
+
+  .admin-sidebar {
+    top: 90px !important;
+    height: calc(100vh - 105px) !important;
+    border-radius: 20px !important;
+    left: 15px !important;
+  }
+
+  .admin-main {
+    margin-left: 285px !important;
+    padding: 20px 30px !important;
+  }
+}
+
+/* ====================================================
+   🔥 CONNECT SECTION (CONTACT + SOCIAL LINKS) - PREMIUM THEME
+   ==================================================== */
+
+/* 1. Side-by-Side Layout Grid (Contact Details + Social Links) */
+#connect .edu-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+  gap: 30px !important;
+  margin-top: 30px !important;
+  align-items: start !important;
+}
+
+/* 2. Main Glass Panels */
+#connect .edu-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(2, 6, 23, 0.9)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.15) !important;
+  border-radius: 24px !important;
+  padding: 25px !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transition: all 0.3s ease !important;
+}
+
+#connect .edu-panel:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 15px 40px rgba(0, 243, 255, 0.08) !important;
+}
+
+/* 3. Panel Headers */
+#connect .edu-panel-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding-bottom: 15px !important;
+  margin-bottom: 20px !important;
+}
+
+/* 4. Inner Social Link Cards (Same as Education Boxes) */
+#connect .edu-item {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px !important;
+  margin-bottom: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+#connect .edu-item:hover {
+  border-color: rgba(0, 243, 255, 0.3) !important;
+  box-shadow: 0 5px 20px rgba(0, 243, 255, 0.08) !important;
+  transform: translateY(-2px) !important;
+}
+
+#connect .edu-item-type {
+  color: #fff !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#connect .edu-item-type i {
+  color: #00f3ff !important;
+}
+
+#connect .edu-item-sub {
+  color: #94a3b8 !important;
+  font-size: 0.8rem !important;
+}
+
+/* 5. Edit & Delete Action Buttons inside Social Cards */
+#connect .edit-btn,
+#connect .btn-remove {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  font-size: 0.9rem !important;
+}
+
+#connect .edit-btn {
+  background: rgba(0, 243, 255, 0.1) !important;
+  color: #00f3ff !important;
+  border: 1px solid rgba(0, 243, 255, 0.25) !important;
+}
+
+#connect .edit-btn:hover {
+  background: #00f3ff !important;
+  color: #020617 !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+#connect .btn-remove {
+  background: rgba(255, 0, 122, 0.1) !important;
+  color: #ff007a !important;
+  border: 1px solid rgba(255, 0, 122, 0.25) !important;
+}
+
+#connect .btn-remove:hover {
+  background: #ff007a !important;
+  color: #fff !important;
+  box-shadow: 0 0 15px rgba(255, 0, 122, 0.4) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 6. Inputs & Labels (Contact + Social Inline Edit Fields) */
+#connect .edu-field-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  gap: 18px !important;
+}
+
+#connect .edu-field--full {
+  grid-column: 1 / -1 !important;
+}
+
+#connect .edu-field label {
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.75rem !important;
+  color: #8a96b8 !important;
+  letter-spacing: 1px !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+  text-transform: uppercase !important;
+}
+
+#connect .edu-field input,
+#connect .edu-field select {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  padding: 12px 15px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.9rem !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#connect .edu-field input:focus,
+#connect .edu-field select:focus {
+  border-color: #00f3ff !important;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  outline: none !important;
+}
+
+#connect .edu-field input::placeholder {
+  color: #64748b !important;
+}
+
+/* 7. Inline Edit "Done" & "Cancel" Buttons */
+#connect .save-btn,
+#connect .cancel-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 22px !important;
+  border-radius: 50px !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+#connect .save-btn {
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  color: #020617 !important;
+  box-shadow: 0 6px 18px rgba(0, 243, 255, 0.25) !important;
+}
+
+#connect .save-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 243, 255, 0.4) !important;
+  color: #fff !important;
+}
+
+#connect .cancel-btn {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #94a3b8 !important;
+}
+
+#connect .cancel-btn:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
+
+/* 8. 🔥 ADD SOCIAL LINK BUTTON (Exact Same Dashed Gradient) 🔥 */
+#connect .btn-add {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  height: 50px !important;
+  margin-top: auto !important;
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1)) !important;
+  border: 1px dashed rgba(0, 243, 255, 0.4) !important;
+  border-radius: 12px !important;
+  color: #00f3ff !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+#connect .btn-add:hover {
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(188, 19, 254, 0.2)) !important;
+  border-color: #00f3ff !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.2) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 9. Top Header Save Buttons (Save Contact & Save Social Links) */
+#connect .edu-save-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  background: linear-gradient(135deg, #00f3ff, #bc13fe) !important;
+  border: none !important;
+  border-radius: 50px !important;
+  color: #020617 !important;
+  font-family: var(--font-cyber, 'Orbitron', sans-serif) !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  padding: 12px 24px !important;
+  box-shadow: 0 8px 20px rgba(0, 243, 255, 0.2) !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+}
+
+#connect .edu-save-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 25px rgba(0, 243, 255, 0.4), 0 0 15px rgba(188, 19, 254, 0.3) !important;
+  color: #fff !important;
+}
+
+/* 10. Mobile Responsive Fix (Same as Education) */
+@media screen and (max-width: 768px) {
+  #connect .edu-hero {
+    flex-direction: column !important;
+    text-align: center !important;
+    padding: 20px 15px !important;
+    gap: 18px !important;
+  }
+
+  #connect .edu-hero-text {
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  #connect .admin-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  #connect .edu-save-btn {
+    width: 100% !important;
+  }
+
+  #connect .edu-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  #connect .edu-panel {
+    padding: 16px !important;
+  }
+
+  #connect .edu-field-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ====================================================
+   🔥 SOCIAL LINKS PANEL - BALANCED HEIGHT & SCROLL FIX
+   ==================================================== */
+
+/* Right panel ko left panel ke saath compact aur balanced rakho */
+#connect .edu-panel--certifications {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 460px !important;
+}
+
+/* Social items list ko smooth custom scrollbar ke saath scroll banao */
+#connect #socialItemsContainer {
+  max-height: 290px !important;
+  overflow-y: auto !important;
+  padding-right: 6px !important;
+  margin-bottom: 14px !important;
+}
+
+#connect #socialItemsContainer::-webkit-scrollbar {
+  width: 5px;
+}
+
+#connect #socialItemsContainer::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 10px;
+}
+
+#connect #socialItemsContainer::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f3ff, #bc13fe);
+  border-radius: 10px;
+}
+
+/* Social cards ko thoda compact rakho */
+#connect .edu-item {
+  padding: 12px 15px !important;
+  margin-bottom: 10px !important;
+}
+
+#connect .edu-item-head {
+  gap: 10px !important;
+}
+
+#connect .edu-item-sub {
+  font-size: 0.75rem !important;
+  max-width: 210px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+/* Inline Edit Box compact padding */
+#connect .edu-item .edu-field-grid {
+  gap: 12px !important;
+  margin-top: 10px !important;
+  padding-top: 10px !important;
+}
+
+#connect .edu-item .edu-field input {
+  padding: 9px 12px !important;
+  font-size: 0.85rem !important;
+}
+
+/* Add Social Link button hamesha card ke bottom me dikhe */
+#connect .edu-panel--certifications .btn-add {
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+  height: 44px !important;
+}
+/* ====================================================
+   🔥 BALANCED HEADER-TO-CONTENT SPACING (PC + MOBILE)
+   ==================================================== */
+@media (min-width: 769px) {
+  .admin-header {
+    top: 14px !important;
+  }
+
+  body.admin-body {
+    padding-top: 92px !important; /* Header (~60px) + 14px top + 18px clean gap */
+  }
+
+  .admin-dashboard {
+    padding-top: 0 !important;
+  }
+
+  .admin-main {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+    max-width: 1400px !important;
+    padding: 8px 30px 130px 30px !important;
+  }
+
+  .admin-section .edu-hero {
+    margin-top: 0 !important;
+    margin-bottom: 24px !important;
+    padding: 20px 28px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-header {
+    top: 10px !important;
+  }
+
+  body.admin-body {
+    padding-top: 82px !important; /* Mobile header ke neeche clean gap */
+  }
+
+  .admin-dashboard {
+    padding-top: 0 !important;
+  }
+
+  .admin-main {
+    margin-left: 0 !important;
+    padding: 6px 14px 115px 14px !important;
+  }
+
+  .admin-section .edu-hero {
+    margin-top: 0 !important;
+    margin-bottom: 18px !important;
+  }
+}
+/* Ensure active admin section (especially #about) is always visible */
+.admin-main .admin-section.active,
+#about.admin-section.active {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+/* ====================================================
+   🔥 TRUE 3D HOLOGRAPHIC CYBER HUD ADMIN LOGIN SCREEN
+   ==================================================== */
+
+/* 1. 3D Stage & Deep Space Perspective */
+#authScreen {
+  perspective: 1400px !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(0, 243, 255, 0.08) 0%, rgba(188, 19, 254, 0.06) 35%, rgba(2, 6, 20, 0.96) 80%) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  padding: 20px !important;
+  overflow-y: auto !important;
+}
+
+/* 3D Perspective Floor Grid */
+#authScreen::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  background:
+    linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  transform: rotateX(58deg) translateY(120px) scale(1.4);
+  transform-origin: center bottom;
+  mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 20%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 2. 3D Tiltable & Extruded Main Card */
+#authScreen .auth-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 420px 1fr !important;
+  width: min(960px, 95vw) !important;
+  min-height: 560px !important;
+  transform-style: preserve-3d !important;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) !important;
+  transition: transform 0.14s ease-out, box-shadow 0.3s ease !important;
+  background:
+    radial-gradient(
+      380px circle at var(--gx) var(--gy),
+      rgba(0, 243, 255, 0.16),
+      rgba(188, 19, 254, 0.06) 45%,
+      transparent 75%
+    ),
+    linear-gradient(155deg, rgba(12, 20, 46, 0.82) 0%, rgba(3, 7, 22, 0.94) 100%) !important;
+  backdrop-filter: blur(26px) !important;
+  -webkit-backdrop-filter: blur(26px) !important;
+  border: 1px solid rgba(0, 243, 255, 0.35) !important;
+  border-radius: 26px !important;
+  /* Multi-layer 3D slab thickness & volumetric ambient shadow */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -2px 0 rgba(0, 243, 255, 0.25) inset,
+    0 14px 0 rgba(4, 9, 26, 0.92),
+    0 15px 1px rgba(0, 243, 255, 0.35),
+    0 38px 80px rgba(0, 0, 0, 0.88),
+    0 0 48px rgba(0, 243, 255, 0.16) !important;
+  overflow: visible !important;
+  z-index: 2 !important;
+}
+
+/* Floating 3D HUD Corner Brackets */
+#authScreen .auth-card::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 40px;
+  height: 40px;
+  border-top: 3px solid #00f3ff;
+  border-left: 3px solid #00f3ff;
+  border-top-left-radius: 16px;
+  transform: translateZ(26px);
+  filter: drop-shadow(0 0 12px rgba(0, 243, 255, 0.85));
+  pointer-events: none;
+  z-index: 8;
+}
+
+#authScreen .auth-card::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 40px;
+  height: 40px;
+  border-bottom: 3px solid #bc13fe;
+  border-right: 3px solid #bc13fe;
+  border-bottom-right-radius: 16px;
+  transform: translateZ(26px);
+  filter: drop-shadow(0 0 12px rgba(188, 19, 254, 0.85));
+  pointer-events: none;
+  z-index: 8;
+}
+
+.rk-auth-corner-tr {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 28px;
+  height: 28px;
+  border-top: 2.5px solid #00f3ff;
+  border-right: 2.5px solid #00f3ff;
+  border-top-right-radius: 14px;
+  transform: translateZ(22px);
+  pointer-events: none;
+  z-index: 8;
+}
+
+.rk-auth-corner-bl {
+  position: absolute;
+  bottom: -6px;
+  left: -6px;
+  width: 28px;
+  height: 28px;
+  border-bottom: 2.5px solid #bc13fe;
+  border-left: 2.5px solid #bc13fe;
+  border-bottom-left-radius: 14px;
+  transform: translateZ(22px);
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* Top Floating 3D Notched Tech Crown */
+.rk-auth-crown {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(30px);
+  width: 230px;
+  height: 16px;
+  background: linear-gradient(180deg, #0b1533, #050a1c);
+  border: 1.5px solid rgba(0, 243, 255, 0.6);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), 0 0 16px rgba(0, 243, 255, 0.35);
+  pointer-events: none;
+  z-index: 9;
+}
+
+.rk-auth-crown span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #00f3ff;
+  box-shadow: 0 0 8px #00f3ff;
+  animation: rkAuthLed 1.8s infinite ease-in-out;
+}
+.rk-auth-crown span:nth-child(3) {
+  background: #bc13fe;
+  box-shadow: 0 0 8px #bc13fe;
+}
+@keyframes rkAuthLed {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+/* 3. Left Panel: 3D Holographic Gyro-Reactor Stage */
+#authScreen .auth-brand {
+  position: relative !important;
+  transform-style: preserve-3d !important;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(0, 243, 255, 0.2), transparent 60%),
+    linear-gradient(160deg, rgba(13, 24, 56, 0.88) 0%, rgba(4, 9, 25, 0.96) 100%) !important;
+  border-right: 1px solid rgba(0, 243, 255, 0.24) !important;
+  padding: 40px 32px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  border-top-left-radius: 25px !important;
+  border-bottom-left-radius: 25px !important;
+  overflow: visible !important;
+}
+
+.rk-auth-sys-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: center;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: rgba(0, 243, 255, 0.1);
+  border: 1px solid rgba(0, 243, 255, 0.38);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 2.2px;
+  color: #00f3ff;
+  transform: translateZ(24px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  margin-bottom: 14px;
+}
+
+.rk-auth-sys-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3afc8f;
+  box-shadow: 0 0 10px #3afc8f;
+}
+
+/* 3D Gyroscope Orbit Wrapper around Logo */
+.rk-3d-reactor-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: 4px auto 14px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: translateZ(42px);
+}
+
+.rk-3d-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  pointer-events: none;
+}
+
+.rk-3d-ring.ring-1 {
+  border-top-color: #00f3ff;
+  border-bottom-color: #00f3ff;
+  box-shadow: 0 0 16px rgba(0, 243, 255, 0.45);
+  animation: rkSpin3dA 5s linear infinite;
+}
+
+.rk-3d-ring.ring-2 {
+  inset: 10px;
+  border-left-color: #bc13fe;
+  border-right-color: #bc13fe;
+  box-shadow: 0 0 16px rgba(188, 19, 254, 0.45);
+  animation: rkSpin3dB 4s linear infinite;
+}
+
+@keyframes rkSpin3dA {
+  0% { transform: rotateX(62deg) rotateY(15deg) rotateZ(0deg); }
+  100% { transform: rotateX(62deg) rotateY(15deg) rotateZ(360deg); }
+}
+
+@keyframes rkSpin3dB {
+  0% { transform: rotateX(-55deg) rotateY(25deg) rotateZ(360deg); }
+  100% { transform: rotateX(-55deg) rotateY(25deg) rotateZ(0deg); }
+}
+
+#authScreen .auth-brand-logo {
+  width: 72px !important;
+  height: 72px !important;
+  margin: 0 !important;
+  background: linear-gradient(145deg, rgba(0, 243, 255, 0.25), rgba(188, 19, 254, 0.28)) !important;
+  border: 1.5px solid rgba(0, 243, 255, 0.65) !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 2rem !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 18px #00f3ff !important;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(0, 243, 255, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+}
+
+#authScreen .auth-brand h1 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 1.8rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 0 6px 0 !important;
+  transform: translateZ(32px);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 243, 255, 0.35) !important;
+}
+
+#authScreen .auth-brand h1 span {
+  background: linear-gradient(90deg, #00f3ff, #bc13fe) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+#authScreen .auth-brand-tag {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 0.66rem !important;
+  letter-spacing: 3.5px !important;
+  color: rgba(148, 163, 184, 0.9) !important;
+  text-align: center !important;
+  transform: translateZ(22px);
+  margin-bottom: 16px !important;
+}
+
+#authScreen .auth-brand-divider {
+  width: 75% !important;
+  height: 1.5px !important;
+  margin: 0 auto 18px auto !important;
+  background: linear-gradient(90deg, transparent, #00f3ff, #bc13fe, transparent) !important;
+}
+
+/* 3D Floating Feature Cards */
+#authScreen .auth-brand-feats {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 11px !important;
+  margin: 0 0 20px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  transform-style: preserve-3d !important;
+}
+
+#authScreen .auth-brand-feats li {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 11px 16px !important;
+  background: linear-gradient(145deg, rgba(10, 18, 42, 0.85), rgba(4, 8, 22, 0.92)) !important;
+  border: 1px solid rgba(0, 243, 255, 0.22) !important;
+  border-radius: 14px !important;
+  color: #e2e8f0 !important;
+  font-size: 0.86rem !important;
+  transform: translateZ(20px);
+  box-shadow:
+    0 4px 0 rgba(2, 6, 18, 0.95),
+    0 10px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.25s ease, border-color 0.25s ease !important;
+}
+
+#authScreen .auth-brand-feats li:hover {
+  transform: translateZ(34px) translateX(6px) !important;
+  border-color: #00f3ff !important;
+}
+
+#authScreen .auth-brand-feats li i {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(0, 243, 255, 0.18), rgba(188, 19, 254, 0.18));
+  border: 1px solid rgba(0, 243, 255, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #00f3ff !important;
+}
+
+#authScreen .auth-brand-footer {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 0.65rem !important;
+  letter-spacing: 2.8px !important;
+  color: rgba(148, 163, 184, 0.7) !important;
+  text-align: center !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  transform: translateZ(16px);
+}
+
+/* 4. Right Panel: 3D Tactile Command Form */
+#authScreen .auth-form-side {
+  padding: 46px 44px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  transform-style: preserve-3d !important;
+  background: transparent !important;
+}
+
+#authScreen .auth-form-head {
+  transform: translateZ(28px);
+}
+
+#authScreen .auth-form-head h2 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 1.8rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  color: #ffffff !important;
+  margin: 0 0 8px 0 !important;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.6) !important;
+}
+
+#authScreen .auth-subtitle {
+  color: #94a3b8 !important;
+  font-size: 0.9rem !important;
+  margin: 0 0 28px 0 !important;
+}
+
+#authScreen .auth-field-label {
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 1.6px !important;
+  text-transform: uppercase !important;
+  color: #cbd5e1 !important;
+  margin-bottom: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  transform: translateZ(18px);
+}
+
+#authScreen .auth-field-label i {
+  color: #00f3ff !important;
+}
+
+#authScreen .auth-field {
+  position: relative !important;
+  margin-bottom: 22px !important;
+  transform: translateZ(22px);
+}
+
+#authScreen .auth-field .field-icon {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  color: #64748b !important;
+  transition: color 0.25s ease !important;
+  z-index: 2;
+}
+
+/* 3D Recessed Cyber Input Wells */
+#authScreen .auth-input {
+  width: 100% !important;
+  height: 54px !important;
+  padding: 0 46px 0 44px !important;
+  background: rgba(3, 7, 20, 0.9) !important;
+  border: 1px solid rgba(0, 243, 255, 0.26) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+  font-size: 0.95rem !important;
+  outline: none !important;
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: all 0.28s ease !important;
+}
+
+#authScreen .auth-input:focus {
+  border-color: #00f3ff !important;
+  background: rgba(5, 12, 32, 0.98) !important;
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(0, 243, 255, 0.28) !important;
+}
+
+#authScreen .auth-field:focus-within .field-icon {
+  color: #00f3ff !important;
+}
+
+.rk-pass-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 0.95rem;
+  transition: color 0.25s ease;
+  z-index: 3;
+}
+
+.rk-pass-toggle:hover {
+  color: #00f3ff;
+}
+
+/* 3D Extruded Pressable Cyber Button */
+#authScreen .login-btn {
+  position: relative !important;
+  width: 100% !important;
+  height: 54px !important;
+  margin-top: 8px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #00f3ff 0%, #5b5ef4 50%, #bc13fe 100%) !important;
+  background-size: 200% 100% !important;
+  color: #030714 !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.96rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 2.8px !important;
+  cursor: pointer !important;
+  transform: translateZ(34px) !important;
+  box-shadow:
+    0 6px 0 #1e1b4b,
+    0 14px 30px rgba(0, 243, 255, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65) !important;
+  transition: all 0.2s ease !important;
+}
+
+#authScreen .login-btn:hover {
+  background-position: 100% 0 !important;
+  transform: translateZ(40px) translateY(-2px) !important;
+  box-shadow:
+    0 8px 0 #1e1b4b,
+    0 20px 40px rgba(0, 243, 255, 0.48) !important;
+}
+
+#authScreen .login-btn:active {
+  transform: translateZ(26px) translateY(4px) !important;
+  box-shadow:
+    0 2px 0 #1e1b4b,
+    0 8px 18px rgba(0, 243, 255, 0.3) !important;
+}
+
+#authScreen .auth-form-footer {
+  margin-top: 26px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  text-align: center !important;
+  font-size: 0.78rem !important;
+  color: #64748b !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transform: translateZ(16px);
+}
+
+#authScreen .auth-form-footer i {
+  color: #00f3ff !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 820px) {
+  #authScreen .auth-card {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    margin: 24px auto !important;
+    transform: none !important;
+  }
+
+  #authScreen .auth-brand {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2) !important;
+    border-radius: 25px 25px 0 0 !important;
+    padding: 32px 22px !important;
+  }
+
+  #authScreen .auth-brand-feats {
+    display: none !important;
+  }
+
+  #authScreen .auth-form-side {
+    padding: 32px 22px !important;
+  }
+}
+/* ====================================================
+   🔥 FIX AUTH CARD CORNERS -> SHARP SCI-FI HUD ARMOR
+   ==================================================== */
+
+/* Kill old oval/loop pseudo-elements from admin.css */
+#authScreen .auth-card::before,
+#authScreen .auth-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Clean Crisp Corner Armor Plates (4 Corners) */
+.rk-auth-hud-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 12;
+  transform: translateZ(26px);
+}
+
+.rk-auth-hud-corner.tl {
+  top: -3px;
+  left: -3px;
+  border-top: 3px solid #00f3ff;
+  border-left: 3px solid #00f3ff;
+  border-top-left-radius: 12px;
+  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.85));
+}
+
+.rk-auth-hud-corner.tr {
+  top: -3px;
+  right: -3px;
+  border-top: 3px solid #00f3ff;
+  border-right: 3px solid #00f3ff;
+  border-top-right-radius: 12px;
+  filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.85));
+}
+
+.rk-auth-hud-corner.bl {
+  bottom: -3px;
+  left: -3px;
+  border-bottom: 3px solid #bc13fe;
+  border-left: 3px solid #bc13fe;
+  border-bottom-left-radius: 12px;
+  filter: drop-shadow(0 0 8px rgba(188, 19, 254, 0.85));
+}
+
+.rk-auth-hud-corner.br {
+  bottom: -3px;
+  right: -3px;
+  border-bottom: 3px solid #bc13fe;
+  border-right: 3px solid #bc13fe;
+  border-bottom-right-radius: 12px;
+  filter: drop-shadow(0 0 8px rgba(188, 19, 254, 0.85));
+}
+
+/* Hide old partial corner spans if any */
+.rk-auth-corner-tr,
+.rk-auth-corner-bl {
+  display: none !important;
+}
+
+/* Top & Bottom Center Notched Cyber Rails */
+.rk-auth-crown-bottom {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(26px);
+  width: 210px;
+  height: 12px;
+  background: linear-gradient(180deg, #050a1c, #0b1533);
+  border: 1.5px solid rgba(188, 19, 254, 0.65);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(188, 19, 254, 0.35);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.rk-auth-crown-bottom span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #bc13fe;
+  box-shadow: 0 0 8px #bc13fe;
+}
+/* ====================================================
+   🔥 FIX CHROME AUTOFILL WHITE BACKGROUND ON INPUTS
+   ==================================================== */
+#authScreen .auth-input:-webkit-autofill,
+#authScreen .auth-input:-webkit-autofill:hover,
+#authScreen .auth-input:-webkit-autofill:focus,
+#authScreen .auth-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #00f3ff !important;
+  -webkit-box-shadow:
+    0 0 0 1000px #050c20 inset,
+    0 0 24px rgba(0, 243, 255, 0.25) !important;
+  box-shadow:
+    0 0 0 1000px #050c20 inset,
+    0 0 24px rgba(0, 243, 255, 0.25) !important;
+  border: 1px solid #00f3ff !important;
+  transition: background-color 99999s ease-in-out 0s !important;
+}
+
+/* ====================================================
+   📱 MOBILE VIEWPORT FIT FIX FOR 3D ADMIN LOGIN SCREEN
+   ==================================================== */
+@media (max-width: 820px) {
+  #authScreen {
+    display: block !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 24px 14px 44px 14px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    perspective: none !important;
+  }
+
+  #authScreen::before {
+    transform: none !important;
+    inset: 0 !important;
+  }
+
+  #authScreen .auth-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    min-height: auto !important;
+    margin: 8px auto 16px auto !important;
+    transform: none !important;
+    transform-style: flat !important;
+    border-radius: 22px !important;
+  }
+
+  #authScreen .auth-brand {
+    width: 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.22) !important;
+    border-radius: 21px 21px 0 0 !important;
+    padding: 28px 20px 22px 20px !important;
+    transform-style: flat !important;
+  }
+
+  .rk-auth-sys-pill {
+    transform: none !important;
+    margin-bottom: 12px !important;
+  }
+
+  .rk-3d-reactor-wrap {
+    width: 104px !important;
+    height: 104px !important;
+    margin: 2px auto 12px auto !important;
+    transform: none !important;
+  }
+
+  #authScreen .auth-brand-logo {
+    width: 62px !important;
+    height: 62px !important;
+    font-size: 1.7rem !important;
+  }
+
+  #authScreen .auth-brand h1 {
+    font-size: 1.45rem !important;
+    transform: none !important;
+  }
+
+  #authScreen .auth-brand-tag {
+    font-size: 0.6rem !important;
+    letter-spacing: 2.6px !important;
+    margin-bottom: 12px !important;
+    transform: none !important;
+  }
+
+  #authScreen .auth-brand-divider {
+    margin-bottom: 12px !important;
+  }
+
+  #authScreen .auth-brand-footer {
+    transform: none !important;
+    padding-top: 10px !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 2px !important;
+  }
+
+  #authScreen .auth-form-side {
+    width: 100% !important;
+    padding: 24px 20px 26px 20px !important;
+    transform-style: flat !important;
+  }
+
+  #authScreen .auth-form-head,
+  #authScreen .auth-field-label,
+  #authScreen .auth-field,
+  #authScreen .login-btn,
+  #authScreen .auth-form-footer {
+    transform: none !important;
+  }
+
+  #authScreen .auth-form-head h2 {
+    font-size: 1.45rem !important;
+  }
+
+  #authScreen .auth-subtitle {
+    font-size: 0.84rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  #authScreen .auth-field {
+    margin-bottom: 16px !important;
+  }
+
+  #authScreen .auth-input {
+    height: 48px !important;
+    font-size: 0.92rem !important;
+  }
+
+  #authScreen .login-btn {
+    height: 48px !important;
+    font-size: 0.88rem !important;
+    letter-spacing: 2px !important;
+  }
+
+  #authScreen .login-btn:hover,
+  #authScreen .login-btn:active {
+    transform: translateY(1px) !important;
+  }
+
+  #authScreen .auth-form-footer {
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+    font-size: 0.74rem !important;
+  }
+
+  /* Scale HUD Crown & Corners cleanly for mobile width */
+  .rk-auth-crown,
+  .rk-auth-crown-bottom {
+    width: 165px !important;
+    height: 12px !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .rk-auth-hud-corner {
+    width: 26px !important;
+    height: 26px !important;
+    transform: none !important;
+  }
+}
+/* ====================================================
+   📱 MOBILE LOGIN TOUCH & CLICK GUARANTEE FIX
+   ==================================================== */
+@media (max-width: 820px) {
+  #authScreen::before,
+  .rk-auth-crown,
+  .rk-auth-crown-bottom,
+  .rk-auth-hud-corner,
+  .rk-3d-ring {
+    pointer-events: none !important;
+  }
+
+  #authScreen .auth-card,
+  #authScreen .auth-form-side,
+  #authScreen #authForm,
+  #authScreen .auth-input,
+  #authScreen .rk-pass-toggle,
+  #authScreen .login-btn {
+    position: relative !important;
+    z-index: 20 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+}
+/* ====================================================
+   🔥 FIX PASSWORD LOCK & EYE ICON ALIGNMENT INSIDE INPUT
+   ==================================================== */
+.rk-pass-input-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.rk-pass-input-wrap .field-icon {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+.rk-pass-input-wrap .auth-input {
+  width: 100% !important;
+  padding-left: 44px !important;
+  padding-right: 46px !important;
+  margin: 0 !important;
+}
+
+.rk-pass-input-wrap .rk-pass-toggle {
+  position: absolute !important;
+  right: 12px !important;
+  left: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: #64748b !important;
+  cursor: pointer !important;
+  z-index: 5 !important;
+}
+
+.rk-pass-input-wrap .rk-pass-toggle:hover {
+  color: #00f3ff !important;
+}
+/* ====================================================
+   🔥 STATS SECTION & WELCOME TYPING ROLES SPACING FIX
+   ==================================================== */
+
+/* 1. Top 3 Stats Cards aur Welcome Typing Roles Banner ke beech proper vertical gap */
+#stats > .form-grid:first-of-type {
+  margin-bottom: 42px !important;
+}
+
+#stats .edu-hero + .form-grid + .edu-hero,
+#stats > .edu-hero:nth-of-type(2) {
+  margin-top: 42px !important;
+  margin-bottom: 26px !important;
+}
+
+/* 2. Welcome Typing Roles ke "+ ADD ROLE" aur "SAVE ALL" buttons ke beech proper gap */
+#stats .edu-hero .admin-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+}
+
+#stats .edu-hero .admin-actions .update-btn {
+  margin: 0 !important;
+  width: auto !important;
+  min-width: 175px !important;
+  height: 46px !important;
+  padding: 0 22px !important;
+}
+
+/* 3. Welcome Typing Roles Cards Grid ka spacing */
+#stats #rkWelcomeRolesContainer {
+  margin-top: 10px !important;
+  gap: 24px !important;
+}
+
+/* Mobile Responsive Fix */
+@media (max-width: 768px) {
+  #stats > .form-grid:first-of-type {
+    margin-bottom: 30px !important;
+  }
+
+  #stats > .edu-hero:nth-of-type(2) {
+    margin-top: 30px !important;
+    margin-bottom: 20px !important;
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 18px !important;
+  }
+
+  #stats .edu-hero .admin-actions {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  #stats .edu-hero .admin-actions .update-btn {
+    width: 100% !important;
+  }
+}
+/* ====================================================
+   🔥 MAINTENANCE SECTION SPACING & CARD BALANCE FIX
+   ==================================================== */
+
+/* 1. Status/Display Mode Grid aur Message Panel ke beech proper vertical gap */
+#maintenance .edu-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
+  gap: 26px !important;
+  margin-bottom: 34px !important;
+  align-items: stretch !important;
+}
+
+#maintenance .edu-grid + .edu-grid {
+  margin-top: 34px !important;
+  margin-bottom: 24px !important;
+}
+
+/* 2. Status aur Display Mode cards ko equal height aur clean internal spacing dena */
+#maintenance .edu-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+}
+
+#maintenance .maint-status-row {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+#maintenance .maint-modes {
+  margin-top: auto !important;
+  margin-bottom: auto !important;
+}
+
+/* Mobile Responsive Fix */
+@media (max-width: 768px) {
+  #maintenance .edu-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    margin-bottom: 24px !important;
+  }
+
+  #maintenance .edu-grid + .edu-grid {
+    margin-top: 24px !important;
+  }
+}
+/* ====================================================
+   🔥 CONNECT SECTION: STACKED ONE-BY-ONE & NO SCROLL FIX
+   ==================================================== */
+
+/* 1. Contact Details upar aur Social Links uske neeche (1 Column Stack) */
+#connect .edu-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 28px !important;
+  margin-top: 28px !important;
+  align-items: stretch !important;
+}
+
+/* 2. Dono panels full-width aur smooth height ke saath */
+#connect .edu-panel,
+#connect .edu-panel--education,
+#connect .edu-panel--certifications {
+  width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding: 28px 30px !important;
+}
+
+/* 3. Social Links container ka inner scroll poori tarah khatam */
+#connect #socialItemsContainer {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding-right: 0 !important;
+  margin-bottom: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+/* 4. Har Social Link card ko clean, full-width aur readable banao */
+#connect .edu-item {
+  width: 100% !important;
+  padding: 16px 20px !important;
+  margin-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+
+#connect .edu-item-sub {
+  max-width: 100% !important;
+  white-space: normal !important;
+  word-break: break-all !important;
+}
+
+/* 5. Contact Details aur Social Edit ke inputs ko 2-column clean grid do (PC par) */
+#connect .edu-field-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+#connect .edu-field--full {
+  grid-column: 1 / -1 !important;
+}
+
+/* 6. Add Social Link button ke upar clean spacing */
+#connect .edu-panel--certifications .btn-add {
+  margin-top: 8px !important;
+  height: 48px !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  #connect .edu-panel,
+  #connect .edu-panel--education,
+  #connect .edu-panel--certifications {
+    padding: 18px 16px !important;
+  }
+
+  #connect .edu-field-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+}
+/* Admin Panel Full Width Fix for Big Screens (1024px+) */
+@media (min-width: 1024px) {
+  /* 1. Admin Top Header, Overview Banner aur Main Wrapper */
+  .admin-header,
+  .admin-navbar,
+  .admin-container,
+  .dashboard-container,
+  .dashboard-wrapper,
+  .overview-banner,
+  .dashboard-header,
+  main,
+  .container {
+    max-width: 100% !important;
+    width: calc(100% - 48px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* 2. Stat Cards & Modules Grid ko full width mein spread karne ke liye */
+  .stats-grid,
+  .modules-grid,
+  .dashboard-grid,
+  .cards-grid {
+    max-width: 100% !important;
+    width: 100% !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* 4 cards barabar width mein stretch honge */
+    gap: 1.25rem !important;
+  }
+}

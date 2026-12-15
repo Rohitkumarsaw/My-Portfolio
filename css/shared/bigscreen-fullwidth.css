@@ -1,0 +1,187 @@
+/* ============================================================================
+   🔥 RESPONSIVE TABLET (901px-1180px) + BIG SCREENS (1181px+) FULL-WIDTH FIX
+   ============================================================================ */
+
+/* 1. iPad Pro / Tablets / Small Laptops (901px - 1180px): Zero Horizontal Clipping */
+@media (min-width: 901px) and (max-width: 1180px) {
+  body:not(.admin-body) #home.home-hero .container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: calc(100% - 32px) !important;
+    max-width: calc(100% - 32px) !important;
+    padding: 44px 28px !important;
+    gap: 28px !important;
+    box-sizing: border-box !important;
+  }
+
+  body:not(.admin-body) #home .profile-section {
+    margin: 0 auto !important;
+    padding: 10px !important;
+  }
+
+  body:not(.admin-body) #home .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 16px !important;
+  }
+
+  body:not(.admin-body) #home .hero-content > .status-indicator,
+  body:not(.admin-body) #home .hero-content > #live-datetime {
+    margin: 0 !important;
+    justify-content: center !important;
+  }
+
+  body:not(.admin-body) #home .mode-toggle {
+    margin: 8px auto !important;
+  }
+
+  body:not(.admin-body) #home .hero-main-title {
+    font-size: clamp(2.4rem, 5vw, 3.4rem) !important;
+    word-break: break-word !important;
+  }
+
+  body:not(.admin-body) #home .hero-description {
+    max-width: 680px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  body:not(.admin-body) #home .hero-tech-stack,
+  body:not(.admin-body) #home .action-buttons,
+  body:not(.admin-body) #home .cv-section,
+  body:not(.admin-body) #home .metrics-grid {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+
+  body:not(.admin-body) #home .metric-item {
+    text-align: center !important;
+  }
+}
+
+/* 2. Desktop & Big Screens (1181px+): True Edge-to-Edge Full Width */
+@media (min-width: 1181px) {
+  /* USER PORTFOLIO (index.html) */
+  body:not(.admin-body) #rkUserTopBar,
+  body:not(.admin-body) #navbar,
+  body:not(.admin-body) .rk-user-topbar,
+  body:not(.admin-body) .rk-topbar-inner {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+    left: 24px !important;
+    right: 24px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body:not(.admin-body) main,
+  body:not(.admin-body) #home.home-hero,
+  body:not(.admin-body) #footer.rk-cyber-footer {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  body:not(.admin-body) main > section.container,
+  body:not(.admin-body) #home.home-hero .container,
+  body:not(.admin-body) #about.container,
+  body:not(.admin-body) #education.container,
+  body:not(.admin-body) #services.container,
+  body:not(.admin-body) #projects.container,
+  body:not(.admin-body) #contact.container,
+  body:not(.admin-body) #footer .rk-footer-shell {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  body:not(.admin-body) #home.home-hero .container {
+    display: grid !important;
+    grid-template-columns: 350px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 44px !important;
+    padding-left: 40px !important;
+    padding-right: 40px !important;
+  }
+
+  body:not(.admin-body) #home .hero-content {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  body:not(.admin-body) #home .hero-main-title {
+    font-size: clamp(2.4rem, 4vw, 4rem) !important;
+  }
+
+  body:not(.admin-body) #home .hero-description {
+    max-width: 100% !important;
+  }
+
+  /* ADMIN CMS PANEL (admin.html) */
+  body.admin-body,
+  body.admin-body .admin-dashboard,
+  body.admin-body .layout-shell,
+  body.admin-body .admin-main,
+  body.admin-body .admin-section,
+  body.admin-body .edu-hero,
+  body.admin-body .rk-cms-overview-wrap,
+  body.admin-body .form-grid,
+  body.admin-body .about-premium,
+  body.admin-body .edu-grid,
+  body.admin-body .card-grid,
+  body.admin-body .crud-form {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  body.admin-body .admin-header {
+    width: calc(100% - 48px) !important;
+    max-width: none !important;
+    left: 24px !important;
+    right: 24px !important;
+    transform: none !important;
+    box-sizing: border-box !important;
+  }
+
+  body.admin-body .layout-shell {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  body.admin-body .admin-main {
+    padding: 8px 24px 130px 24px !important;
+  }
+
+  body.admin-body #dashboard .metrics-grid,
+  body.admin-body #dashboard .rk-cms-modules-grid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+}
+
+/* 3. Protect Floating Bottom Docks on All Screen Sizes */
+#rkBottomDock,
+#rkUserBottomDock,
+.rk-bottom-dock-wrap,
+.rk-user-dock-wrap {
+  width: max-content !important;
+  max-width: calc(100vw - 32px) !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}

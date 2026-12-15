@@ -1,0 +1,5 @@
+Options -Indexes
+<FilesMatch "\.(sql|log|md)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>

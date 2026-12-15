@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rohit Kumar | Full-Stack Web Developer</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syncopate:wght@400;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
+  <link rel="stylesheet" href="css/user/style.css?v=16">
+  <link rel="stylesheet" href="css/user/debug.css?v=17">
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+  <link rel="stylesheet" href="css/shared/bigscreen-fullwidth.css?v=1" />
+
+  <!-- Firebase -->
+  <script src="js/shared/firebase-php-bridge.js?v=3"></script>
+</head>
+
+<body class="portfolio-locked">
+  <canvas id="particleCanvas"></canvas>
+  
+  <!-- ✅ LOADER -->
+<!-- ✅ NEXT-LEVEL 3D CYBER HUD LOADER -->
+  <div class="loader-container" id="loader">
+    <div class="loader-scanlines"></div>
+    <div class="loader-corner tl"></div>
+    <div class="loader-corner tr"></div>
+    <div class="loader-corner bl"></div>
+    <div class="loader-corner br"></div>
+
+    <div class="loader-hud-meta top-left">SYS.BOOT // v2027.4</div>
+    <div class="loader-hud-meta top-right">PORTFOLIO.CORE</div>
+
+    <div class="loader-halo"></div>
+
+    <div class="loader-stage">
+      <div class="loader-orbit outer"></div>
+      <div class="loader-orbit inner"></div>
+      <div class="loader-ring" id="loaderRing">
+        <div class="loader-ring-inner">
+          <div class="loader-laser"></div>
+          <div class="loader-monogram">RK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="loader-brand">
+      <div class="loader-logo" data-text="ROHIT KUMAR">ROHIT KUMAR</div>
+      <div class="loader-subtitle">FULL-STACK &amp; AI/ML DEVELOPER</div>
+    </div>
+
+    <div class="loader-progress-box">
+      <div class="loader-progress-head">
+        <span class="loader-boot-log" id="loaderBootLog">INITIALIZING CORE...</span>
+        <span class="loader-percent" id="loaderPercent">0%</span>
+      </div>
+      <div class="loader-bar-track">
+        <div class="loader-bar-fill" id="loaderBarFill"></div>
+      </div>
+    </div>
+  </div>
+
+<!-- ✅ UPDATED NAVBAR - PREMIUM GLASSMORPHISM -->
+<div class="header-container floating-nav" id="navbar">
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="#home" class="logo">
+      <span class="logo-text">ROHIT KUMAR</span>
+      <span class="logo-glow"></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="nav-container">
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about"><i class="fas fa-user"></i> About</a></li>
+        <li><a href="#education" class="nav-link" data-section="education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+        <li><a href="#services" class="nav-link" data-section="services"><i class="fas fa-cogs"></i> Services</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects"><i class="fas fa-code"></i> Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        
+        <!-- Admin Button (Separated visually) -->
+        <li><a href="admin.html" class="nav-link admin-link" target="_blank"><i class="fas fa-shield-alt"></i> Admin</a></li>
+      </ul>
+      
+          <!-- Mobile Hamburger (FORCE RIGHT) -->
+          <!-- Mobile Hamburger -->
+      <div class="hamburger" id="hamburger" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </nav>
+</div>
+</div>
+
+<!-- ✅ UPDATED MOBILE NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <ul class="mobile-nav-list">
+    <li><a href="#home" class="mobile-nav-link active" data-section="home"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="#about" class="mobile-nav-link" data-section="about"><i class="fas fa-user"></i> About</a></li>
+    <li><a href="#education" class="mobile-nav-link" data-section="education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+    <li><a href="#services" class="mobile-nav-link" data-section="services"><i class="fas fa-cogs"></i> Services</a></li>
+    <li><a href="#projects" class="mobile-nav-link" data-section="projects"><i class="fas fa-code"></i> Projects</a></li>
+    <li><a href="#contact" class="mobile-nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" class="mobile-nav-link admin-link" target="_blank"><i class="fas fa-shield-alt"></i> Admin</a></li>
+  </ul>
+</nav>
+
+
+  <!-- ✅ MAIN CONTENT -->
+  <main>
+    <!-- ✅ WELCOME SCREEN -->
+    <!-- ✅ NEXT-LEVEL CYBER HUD WELCOME SCREEN -->
+    <section id="welcome" class="welcome-hero">
+      <div class="welcome-grid"></div>
+      <div class="welcome-vignette"></div>
+      <div class="welcome-ring ring-1"></div>
+      <div class="welcome-ring ring-2"></div>
+      <div class="welcome-ring ring-3"></div>
+
+      <!-- HUD Corner Brackets & Live Telemetry -->
+      <div class="welcome-corner tl"></div>
+      <div class="welcome-corner tr"></div>
+      <div class="welcome-corner bl"></div>
+      <div class="welcome-corner br"></div>
+      <div class="welcome-hud-tag left"><span class="hud-dot"></span> SYSTEM ONLINE // 2027</div>
+      <div class="welcome-hud-tag right">LOC // INDIA <i class="fas fa-satellite-dish"></i></div>
+
+      <div class="container welcome-stage">
+        <div class="welcome-tag">
+          <i class="fas fa-bolt"></i>
+          <span>PORTFOLIO 2027</span>
+          <span class="tag-sep">•</span>
+          <span class="tag-live">AVAILABLE</span>
+        </div>
+
+        <h1 class="hero-title" id="welcomeTitle">ROHIT KUMAR</h1>
+        <div class="hero-title-line"></div>
+
+        <div class="welcome-role-pill">
+          <span class="role-prefix">&gt;_</span>
+          <span class="typing-text" id="welcomeTyping"></span>
+          <span class="typing-cursor"></span>
+        </div>
+
+        <p class="welcome-pitch">
+          Crafting high-performance full-stack web apps, offline-first utilities, and futuristic glassmorphic interfaces.
+        </p>
+
+        <div class="stats-grid" id="welcomeStats">
+          <div class="stat-card"><i class="fas fa-rocket stat-icon"></i><span class="stat-number">0</span><span class="stat-label">Projects Live</span></div>
+          <div class="stat-card"><i class="fas fa-award stat-icon"></i><span class="stat-number">0</span><span class="stat-label">Years Experience</span></div>
+          <div class="stat-card"><i class="fas fa-bullseye stat-icon"></i><span class="stat-number">0%</span><span class="stat-label">Success Rate</span></div>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="#home" class="btn-primary enter-portfolio-btn">
+            <i class="fas fa-rocket"></i>
+            <span>Enter Portfolio</span>
+            <kbd class="enter-kbd">ENTER ↵</kbd>
+          </a>
+          <a href="assets/pdf/resume.pdf" download class="btn-secondary welcome-cv-btn">
+            <i class="fas fa-file-pdf"></i>
+            <span>Download CV</span>
+          </a>
+          <span class="btn-aura"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ HOME HERO -->
+    <section id="home" class="home-hero">
+      <div class="container">
+        <div class="profile-section" data-aos="fade-right">
+          <div class="profile-image-container">
+            <img src="assets/images/myphoto.jpg" alt="Rohit Kumar" class="profile-image">
+            <div class="profile-badge">FULL-STACK DEVELOPER</div>
+          </div>
+          <div class="social-links">
+            <a href="https://github.com/Rohitkumarsaw" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/feed/?trk=sem-ga_campid.14650114788_asid.151761418307_crid.657403558721_kw.linkedin%20profile_d.c_tid.kwd-10521864172_n.g_mt.e_geo.1007749" class="social-link" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://x.com/DELLOFFICIAL6" class="social-link" target="_blank"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-content" data-aos="fade-up">
+          <div class="status-indicator">
+            <div class="status-dot"></div> PORTFOLIO STATUS : LIVE
+          </div>
+           <!-- Naya real-time date-time add karo -->
+  <div id="live-datetime" class="live-datetime"></div>
+          <div class="mode-toggle" id="modeToggle">
+            <button class="mode-btn active" data-mode="dev">DEV MODE</button>
+            <button class="mode-btn" data-mode="client">CLIENT MODE</button>
+          </div>
+          <div id="heroContent">
+            <div class="dev-content">
+              <h1 class="hero-main-title">ROHIT KUMAR</h1>
+              <p class="hero-description" id="heroDescription">Loading...</p>
+              <div class="hero-tech-stack" id="heroTechStack">
+                <span class="tech-tag">Loading...</span>
+              </div>
+            </div>
+            <div class="client-content" style="display: none;">
+              <h1 class="hero-main-title">YOUR NEXT PRODUCT</h1>
+              <p class="hero-description">Need fast, scalable web solutions?</p>
+              <div class="hero-tech-stack">
+                <span class="tech-tag">Full-Stack</span><span class="tech-tag">Responsive</span>
+                <span class="tech-tag">Scalable</span><span class="tech-tag">Production-Ready</span>
+              </div>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <a href="#projects" class="btn-primary"><i class="fas fa-eye"></i> View Projects</a>
+            <a href="#contact" class="btn-secondary"><i class="fas fa-comments"></i> Start Project</a>
+          </div>
+          <div class="cv-section">
+            <a href="assets/pdf/resume.pdf" class="cv-download cv-download-home" download>
+              <i class="fas fa-file-pdf"></i> Download My CV
+            </a>
+          </div>
+          <div class="metrics-grid" id="homeMetrics">
+            <div class="metric-item"><div class="metric-value">0</div><div class="metric-label">Live Projects</div></div>
+            <div class="metric-item"><div class="metric-value">0</div><div class="metric-label">Years Exp</div></div>
+            <div class="metric-item"><div class="metric-value">0%</div><div class="metric-label">Success Rate</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ ABOUT SECTION -->
+        <!-- ✅ ABOUT SECTION -->
+    <section id="about" class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-number">02.</div>
+        <h2 class="section-title">About Rohit</h2>
+      </div>
+
+      <div class="cards-grid">
+        <!-- LEFT CARD: ABOUT ME -->
+        <div class="glass-card about-text-card" data-aos="fade-right">
+          <h4 class="about-card-title">👤 About Me</h4>
+          <p class="about-main-text" id="aboutMainText">Loading...</p>
+          <ul class="about-bullets" id="aboutBullets"></ul>
+        </div>
+
+        <!-- RIGHT CARD: TECH STACK -->
+        <div class="glass-card about-tech-card" data-aos="fade-left">
+          <h4 class="about-card-title tech-title">⚡ Tech Stack</h4>
+          <div class="about-tech-tags" id="aboutTechTags">
+            <span class="tech-pill cyan">Loading...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <!-- ✅ EDUCATION & CERTIFICATIONS SECTION (Firebase Ready) -->
+<section id="education" class="container">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-number">03.</div>
+    <h2 class="section-title">Education & Certifications</h2>
+  </div>
+
+  <div class="cards-grid">
+    <!-- LEFT CARD - EDUCATION -->
+    <div class="glass-card about-text-card education-card" data-aos="fade-right">
+      <h4 class="about-tech-title cyan-glow" id="educationTitle">📚 Education</h4>
+      <ul class="about-bullets education-bullets" id="educationList">
+        <li><i class="fas fa-spinner fa-spin"></i> Loading education...</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT CARD - CERTIFICATIONS -->
+    <div class="glass-card about-tech-card certifications-card" data-aos="fade-left">
+      <h4 class="about-tech-title purple-glow" id="certificationsTitle">🏆 Certifications</h4>
+      <div class="about-tech-tags cert-tags" id="certificationsList">
+        <span class="tech-pill cyan">Loading certifications...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- ✅ SERVICES SECTION -->
+ <section id="services" class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-number">04.</div>
+        <h2 class="section-title">Services</h2>
+        <!--<p class="section-subtitle" id="servicesSubtitle">Loading services...</p>-->
+      </div>
+
+      <div class="cards-grid" id="servicesGrid">
+        <div class="glass-card service-placeholder">
+         <!-- <i class="fas fa-spinner fa-spin"></i>-->
+         <!-- <h3>Loading Services...</h3>-->
+        </div>
+      </div>
+
+      <!-- SERVICES PAGINATION -->
+      <div id="servicesPagination" class="projects-pagination">
+        <button id="prevServiceBtn" class="page-arrow" disabled><i class="fas fa-chevron-left"></i></button>
+        <span id="servicePageInfo" class="page-info">Page 1 of 1</span>
+        <button id="nextServiceBtn" class="page-arrow" disabled><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ✅ PROJECTS SECTION -->
+    <section id="projects" class="container">
+      <div class="section-header" data-aos="fade-up">
+        <div class="section-number">05.</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <!--<p class="section-subtitle" id="projectsSubtitle">Loading projects...</p>-->
+      </div>
+
+           <div class="cards-grid" id="projectsGrid">
+        <div class="glass-card project-placeholder">
+          <!--<i class="fas fa-spinner fa-spin"></i>-->
+          <h3>No projects yet. Add from Admin Panel!</h3>
+        </div>
+      </div>
+
+      <!-- 🔥 YE NAYA PAGINATION CONTAINER HAI -->
+      <div id="projectsPagination" class="projects-pagination">
+        <button id="prevPageBtn" class="page-arrow" disabled><i class="fas fa-chevron-left"></i></button>
+        <span id="pageInfo" class="page-info">Page 1 of 1</span>
+        <button id="nextPageBtn" class="page-arrow" disabled><i class="fas fa-chevron-right"></i></button>
+      </div>
+
+    </section>
+
+    <!-- ✅ CONTACT SECTION - STATIC VERSION (No Firebase dependency) -->
+    <!-- ✅ CONTACT SECTION - FORMSPREE READY -->
+<section id="contact" class="container">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-number">06.</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">Ready to discuss your next project? Fill the form below!</p>
+  </div>
+
+  <div class="contact-content-grid">
+    <!-- LEFT: CONTACT INFO & SOCIAL -->
+    <div class="contact-info-card glass-card" data-aos="fade-right">
+      <h3 class="contact-highlight">Let's Connect</h3>
+      
+      <!-- CONTACT DETAILS -->
+      <div class="contact-details" id="contactDetails">
+        <div class="contact-item">
+          <i class="fas fa-user contact-icon"></i>
+          <div class="contact-label">Name</div>
+          <div class="contact-value">Rohit Kumar</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope contact-icon"></i>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">dellofficial795@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt contact-icon"></i>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91-8017918011</div>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-map-marker-alt contact-icon"></i>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Nawada, Bihar</div>
+        </div>
+      </div>
+
+      <!-- SOCIAL LINKS (Loaded dynamically from Firebase) -->
+      <div class="social-grid" id="contactSocialGrid">
+        <button class="social-link social-lg portfolio-share-btn" id="portfolioShareBtn" title="Share Portfolio">
+          <i class="fas fa-share-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: PERFECT FORMSPREE CONTACT FORM -->
+<!-- RIGHT: DIRECT FIREBASE CONTACT FORM -->
+    <div class="contact-form-card glass-card" data-aos="fade-left">
+      <h3 class="form-title neon-glow">Send Message</h3>
+      
+      <form id="portfolioContactForm" class="contact-form">
+        <div style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none;">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="formName">Full Name *</label>
+          <input type="text" id="formName" name="name" placeholder="Your Name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="formEmail">Email Address *</label>
+          <input type="email" id="formEmail" name="email" placeholder="your@email.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="formSubject">Subject</label>
+          <input type="text" id="formSubject" name="subject" placeholder="Project Discussion / Inquiry">
+        </div>
+        
+        <div class="form-group">
+          <label for="formMessage">Message *</label>
+          <textarea id="formMessage" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        
+    <button type="submit" class="submit-btn neon-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+        
+        <div id="formStatusBox" class="form-message"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <!-- ✅ FOOTER -->
+  <!-- ✅ NEXT-LEVEL CYBER HUD FOOTER -->
+  <!-- ✅ FULL-WIDTH DOCKED CYBER HUD FOOTER -->
+  <footer id="footer" class="rk-cyber-footer">
+    <div class="rk-footer-topline"></div>
+    <div class="container footer-inner rk-footer-shell">
+      <div class="rk-footer-brand">
+        <span class="rk-footer-monogram">RK</span>
+        <div class="rk-footer-brand-meta">
+          <span class="rk-footer-title">ROHIT KUMAR</span>
+          <span class="rk-footer-role">FULL-STACK &amp; AI/ML DEVELOPER</span>
+        </div>
+      </div>
+
+      <div class="rk-footer-center">
+        <p class="rk-footer-copy">&copy; 2027 Rohit Kumar &bull; All Rights Reserved</p>
+        <p class="rk-footer-origin">Made with <span class="rk-heart">&hearts;</span> from West Bengal, India</p>
+      </div>
+
+      <div class="rk-footer-right">
+        <button type="button" class="rk-footer-top-btn" id="rkFooterScrollTop" aria-label="Scroll to top">
+          <i class="fas fa-arrow-up"></i>
+          <span>Top</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+
+<!-- ✅ MAINTENANCE MODE -->
+<div id="maintFullscreen" class="maint-fullscreen" style="display:none;">
+  <div class="maint-box">
+    <div class="maint-icon"><i class="fas fa-tools"></i></div>
+    <h1 id="maintFsTitle">Under Maintenance</h1>
+    <p id="maintFsMsg">We are working hard to make things even better. Please check back soon!</p>
+  </div>
+</div>
+
+<div id="maintBanner" class="maint-banner" style="display:none;">
+  <i class="fas fa-tools maint-banner-icon"></i>
+  <span id="maintBannerMsg">Under Maintenance</span>
+</div>
+
+<div id="maintPopup" class="maint-popup-overlay" style="display:none;">
+  <div class="maint-popup">
+    <button class="maint-popup-close" id="maintPopupClose" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="maint-popup-icon"><i class="fas fa-tools"></i></div>
+    <h2 id="maintPopupTitle">Under Maintenance</h2>
+    <p id="maintPopupMsg">We are working hard to make things even better. Please check back soon!</p>
+  </div>
+</div>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="js/core/script.js?v=12"></script>
+  <script src="js/user/footer-loader.js?v=1"></script>
+  <script src="js/user/profile-loader.js?v=1"></script>
+  <script src="js/user/projects-pagination.js?v=10"></script>
+  <script src="js/user/services-pagination.js?v=10"></script>
+  <script src="js/user/contact-loader.js?v=10"></script>
+  <script src="js/user/social-loader.js?v=10"></script>
+  <script src="js/user/contact-submit.js?v=3"></script>
+  <script src="js/user/user-dock.js?v=1"></script>
+  <script src="js/shared/master-debug-fix.js?v=25"></script>
+  <script src="js/user/welcome-roles-manager.js?v=1"></script>
+  <script src="js/user/share-hud-3d.js?v=1"></script>
+  <script src="js/shared/bigscreen-fullwidth.js?v=3"></script>
+  <!--<script src="js/core/cyber-bg-3d.js?v=3"></script>-->
+
+
+</body>
+</html>
