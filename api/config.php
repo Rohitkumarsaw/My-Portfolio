@@ -2,6 +2,10 @@
 ini_set("display_errors", 0);
 error_reporting(0);
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $hostName = $_SERVER["HTTP_HOST"] ?? "localhost";
 $isLocal = (strpos($hostName, "localhost") !== false || strpos($hostName, "127.0.0.1") !== false || php_sapi_name() === "cli");
 
@@ -36,11 +40,15 @@ try {
 } catch (PDOException $e) {
     http_response_code(500);
     header("Content-Type: application/json; charset=utf-8");
-    echo json_encode([
-        "error" => "Database connection failed",
-        "details" => $e->getMessage(),
-        "host_set" => !empty($DB_HOST),
-        "user_set" => !empty($DB_USER)
-    ]);
+    echo json_encode(["error" => "Database connection failed"]);
     exit;
+}
+
+function requireAdmin() {
+    if (empty($_SESSION["admin_email"])) {
+        http_response_code(401);
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode(["ok" => false, "error" => "Unauthorized"]);
+        exit;
+    }
 }
