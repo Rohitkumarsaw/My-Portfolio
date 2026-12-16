@@ -2,6 +2,7 @@
 ini_set('display_errors', 0);
 error_reporting(0);
 require_once 'config.php';
+require_once 'cloudinary.php';
 header('Content-Type: application/json');
 
 requireAdmin();
@@ -37,6 +38,20 @@ $allowed = [
 if (!isset($allowed[$mime])) {
     http_response_code(400);
     echo json_encode(['ok' => false, 'error' => 'Only JPG, PNG, WEBP, or GIF images allowed']);
+    exit;
+}
+
+$hostName = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$isLocal = (strpos($hostName, 'localhost') !== false || strpos($hostName, '127.0.0.1') !== false);
+
+if (!$isLocal && !empty(getenv('CLOUDINARY_CLOUD_NAME'))) {
+    $res = uploadToCloudinary($file['tmp_name'], 'portfolio/projects', 'image');
+    if (!$res['ok']) {
+        http_response_code(500);
+        echo json_encode($res);
+        exit;
+    }
+    echo json_encode(['ok' => true, 'url' => $res['url']]);
     exit;
 }
 
