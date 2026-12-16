@@ -1,5 +1,9 @@
 Options -Indexes
-<FilesMatch "\.(sql|log|md)$">
-  Order allow,deny
-  Deny from all
-</FilesMatch>
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
